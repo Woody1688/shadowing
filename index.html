@@ -3369,6 +3369,7 @@ function auBox(){
 }
 async function testWorker(){
   const i=$('#wkurl'),u=workerUrl(i.value);
+  if(!i.value.trim()){AU.wmsg='還沒貼上 Worker 網址。請到 Cloudflare 打開你的 Worker，複製它的網址貼到上面的框。';renderUnits();return}
   if(!u){AU.wmsg='網址格式不對，應該像 https://shadow-loop.你的名稱.workers.dev';renderUnits();return}
   cfg.worker=u;saveCfg();AU.wmsg='測試中…';renderUnits();
   try{const t=await askWorker({test:true});AU.wmsg='連線成功，AI 回覆：'+t.slice(0,60)}catch(e){AU.wmsg='還不能用：'+e.message}
@@ -3379,7 +3380,7 @@ function copyWorker(){
   try{navigator.clipboard.writeText(code).then(()=>toast('已複製 Worker 程式碼，網域已經填好 '+location.origin+'。',5000),bad)}catch(e){bad()}
 }
 function setupBox(){
-  const inp=h('input',{id:'wkurl',type:'url',inputmode:'url',autocomplete:'off',spellcheck:'false','aria-label':'Worker 網址',placeholder:'https://shadow-loop.你的名稱.workers.dev'});inp.value=cfg.worker||'';
+  const inp=h('input',{id:'wkurl',type:'url',inputmode:'url',autocomplete:'off',spellcheck:'false','aria-label':'Worker 網址'});inp.value=cfg.worker||'';
   const d=h('details',{class:'tune'},h('summary',null,'自動整理設定（Cloudflare）'+(cfg.worker?'　已設定':'')),
     h('div',{class:'tunebox'},h('p',{class:'note',style:'margin:0'},'只要設定一次：在 Cloudflare 建立 Worker，貼上程式碼並加上名稱為 AI 的 Workers AI 綁定，再把 Worker 網址貼到這裡。'),
       h('div',{class:'recrow'},h('button',{class:'btn small',onclick:copyWorker},'複製 Worker 程式碼'),h('a',{class:'btn small',href:'https://dash.cloudflare.com/',target:'_blank',rel:'noopener'},'開啟 Cloudflare ↗')),
