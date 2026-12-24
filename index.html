@@ -354,6 +354,99 @@ body.has-mbar .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .acm{color:#2E9E62;font-size:12px;font-weight:600}
 #aebox kbd{font-size:11px}
 #aestat{color:var(--ink,#222)}
+/* ---- v6.4 learning points ---- */
+.uh1{font:700 1.45rem/1.3 var(--f-display);margin:0}
+.ulink{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-align:left}
+#viewUnits:not([hidden]),#viewNotes:not([hidden]){display:flex;flex-direction:column;gap:18px}
+.ugist{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.ugist p{margin:0;flex:1 1 460px;min-width:0;max-width:60em}
+.utl{display:flex;gap:3px;height:40px}
+.utl div{flex:1 1 0;min-width:0;border-radius:5px;background:var(--line);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.88rem;overflow:hidden}
+.utl .sk{background:var(--sunk)}
+.utl .on{background:var(--accent);color:var(--accent-ink)}
+.utx{display:flex;justify-content:space-between;gap:10px;margin-top:5px}
+.card.ucard{padding:0;gap:0;overflow:hidden}
+.uhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 18px;padding:14px 18px}
+.uhead h3{font:700 1.1rem/1.3 var(--f-display)}
+.ucard>p{padding:12px 18px}
+.urow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 18px;border-top:1px solid var(--line)}
+.urow.on{background:var(--accent-soft)}
+.urow>label{flex:1 1 340px;min-width:0;min-height:52px;display:flex;align-items:center;gap:14px;cursor:pointer}
+.urow input{width:21px;height:21px;flex:none;margin:0;accent-color:var(--accent)}
+.ulen{flex:none;width:6em;font-weight:600;white-space:nowrap}
+.utt{min-width:0;display:flex;flex-direction:column}
+.uinfo{flex:0 0 11.5em}
+.urow .btn{min-height:40px}
+.ugo{border-color:var(--accent);color:var(--accent);font-weight:600}
+.uok{color:var(--ok)}
+.uopen{flex:1 0 100%;padding:2px 0 8px calc(35px + 6em + 14px)}
+.uopen p{margin:0 0 4px}.uopen ul{margin:0;padding-left:1.2em}
+.ubottom{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px rgba(0,0,0,.08)}
+.ubottom .btn{min-height:46px;padding-inline:22px}
+#ubar:not([hidden]){display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.ubtop{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px}
+.ubt{flex:1 1 320px;min-width:0}
+.ubt .ulink{min-height:36px}
+.usteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.usteps button{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:8px 12px;min-height:56px;text-align:left}
+.usteps small{font-size:.8rem;color:var(--muted)}
+.usteps .done{background:var(--ok-soft)}
+.usteps .on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.usteps .on small{color:inherit}
+.ustepm{display:none;margin:0}
+#uact p{margin:0}#uact .btn{min-height:44px}#uact .prog{height:6px}#uact .prog span{background:var(--accent)}
+.umain{font-weight:600;font-size:1.05rem;margin:0;color:var(--accent)}
+#usum:not([hidden]){display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+#usum .row{display:flex;justify-content:space-between;align-items:center}#usum h3{font:700 1rem/1.2 var(--f-display)}
+#usum ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
+.um .side{position:static}.um .list{max-height:56vh}.um #imp{display:none}
+.us1 #sentcard,.us2 #sentcard,.us4 #sentcard,.us5 #sentcard,.us1 #ctlcard,.us2 #ctlcard,.us4 #ctlcard,.us5 #ctlcard,.um:not(.us3) #anacard,.um:not(.us3) #acccard,.us1 .grid>.side,.us4 .grid>.side,.us5 .grid>.side{display:none!important}
+.us1 .grid,.us4 .grid,.us5 .grid{grid-template-columns:minmax(0,860px);justify-content:center}
+#viewPractice.pip{position:absolute;width:0;height:0;overflow:hidden;visibility:hidden}
+#viewPractice.pip .player{visibility:visible;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;width:min(340px,62vw);z-index:29;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#pipx{position:absolute;top:6px;right:6px;z-index:2;border:0;border-radius:8px;background:rgba(10,15,20,.8);color:#fff;padding:6px 12px;min-height:36px;font-size:.85rem}
+.ngrid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}
+.card.ntoc{padding:8px;gap:0}
+.ntoc button{display:flex;gap:10px;align-items:baseline;border:0;background:none;text-align:left;padding:9px 10px;border-radius:8px}
+.ntoc button:hover{background:var(--bg)}
+.ntoc .mono{flex:none;width:3.6em;font-size:.8rem;color:var(--muted)}
+.nmain{display:flex;flex-direction:column;gap:14px;min-width:0;padding-bottom:210px}
+.nskip{padding:0 18px}
+.nseg{scroll-margin-top:12px}
+.nseg h3{font:700 1.2rem/1.4 var(--f-display)}
+.npts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.npts li{display:flex;gap:14px;align-items:flex-start}.npts li>div{min-width:0}
+.nat{flex:none;min-width:64px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--accent-soft);color:var(--accent);font:500 .88rem var(--f-mono)}
+.nat.on{background:var(--accent);color:var(--accent-ink)}
+.nat.none{display:grid;place-items:center;background:var(--sunk);color:var(--muted)}
+.nsrc{margin:0;font:400 .98rem/1.5 var(--f-read);color:var(--muted)}
+.nsrc small{font:400 .8rem var(--f-ui);white-space:nowrap}
+.nfoot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;border-top:1px solid var(--line);padding-top:10px;font-size:.93rem}
+.nnav{display:none}
+@media (max-width:900px){
+  #uact{order:2}
+  .ngrid{grid-template-columns:minmax(0,1fr)}.ntoc{display:none}
+  .us3 .grid>.side,.us2 .grid>.side{order:4}
+  .um .list{max-height:none}
+}
+body.uv .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.nseg .ubt{flex-basis:180px}
+.npts li{scroll-margin-top:90px}
+@media (max-width:640px){
+  .um .urlform,.um .vhead,.um .top .brand{display:none}#ubar:not([hidden]){gap:8px;margin-bottom:10px}#ubar .recrow .btn{min-height:36px}.um .uh1{font-size:1.25rem}
+  .tabs{flex:1 1 100%}.tabs button{flex:1 1 auto;padding:8px 4px;font-size:.9rem;white-space:nowrap}
+  .usteps{gap:4px}.usteps button{min-height:44px;padding:0;align-items:center;justify-content:center}.usteps button b{font-size:0}.usteps button b::before{content:attr(data-n);font-size:1rem}.usteps small{display:none}
+  .ustepm{display:block}
+  .utl{height:28px}
+  .urow{padding:8px 14px}.urow>label{flex-basis:100%}.uinfo{flex:1 1 9em}
+  .urow .ulen{order:3;width:auto;margin-left:auto}
+  .uopen{padding-left:35px}
+  .uhead .seg{gap:5px}.uhead .seg button{padding-inline:9px}
+  .ubottom{margin-inline:-4px}
+  .nseg:not(.on),.nskip{display:none}
+  .nnav{display:flex}
+  #viewPractice.pip .player{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
@@ -362,6 +455,7 @@ body.has-mbar .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
     <div class="brand"><b>Shadow Loop</b><span>跟讀機</span></div>
     <nav class="tabs" aria-label="切換畫面">
       <button id="tabPractice" class="on">練習</button>
+      <button id="tabUnits">重點 <span class="mono" id="ucount">0</span></button>
       <button id="tabSent">句子本 <span class="mono" id="scount">0</span></button>
       <button id="tabVocab">生字本 <span class="mono" id="vcount">0</span></button>
     </nav>
@@ -375,6 +469,7 @@ body.has-mbar .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
   <!-- ===== practice view ===== -->
   <div id="viewPractice">
+  <div id="ubar" hidden></div>
   <div class="grid">
     <section class="stage">
       <div class="card welcome" id="welcome">
@@ -383,6 +478,7 @@ body.has-mbar .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
           <li>在上方貼上 YouTube 網址，按「載入」。</li>
           <li>匯入字幕：在 YouTube 影片頁按「Shadow Loop 字幕」書籤（設定方式在右側「字幕來源」）。書籤會抓字幕檔裡的逐字時間，句子切點和逐字亮起最準。</li>
           <li>選練習方式：聽後跟說、同步跟讀、延遲跟讀或聽寫。點任一句子就開始。</li>
+          <li>影片很長時，到「重點」請 Claude 切成長短不同的學習重點，挑想學的部分練。</li>
           <li>好句子按「☆ 收藏」，會集中到「句子本」複習。</li>
           <li>在手機上：可以在手機瀏覽器使用書籤，或在電腦匯入字幕後，用「傳到其他裝置」把字幕檔送到手機（見「字幕來源」）。</li>
         </ol>
@@ -398,7 +494,8 @@ body.has-mbar .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
             <h1 class="vtitle" id="vtitle">載入中…</h1>
             <button class="chip" id="accchip" title="口音">口音：<b id="acclabel">未標記</b></button>
           </div>
-          <div class="player"><div id="yt"></div></div>
+          <div class="player"><div id="yt"></div><button id="pipx" hidden>關閉影片</button></div>
+          <div class="card" id="uact" hidden></div>
 
           <div class="card" id="sentcard">
             <div class="modebar">
@@ -534,6 +631,7 @@ body.has-mbar .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
     </section>
 
     <aside class="side">
+      <div id="usum" hidden></div>
       <div class="side-head">
         <div class="row">
           <h3>句子</h3>
@@ -591,6 +689,10 @@ body.has-mbar .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
     </aside>
   </div>
   </div>
+
+  <!-- ===== learning points ===== -->
+  <div id="viewUnits" hidden></div>
+  <div id="viewNotes" hidden></div>
 
   <!-- ===== sentence book ===== -->
   <div id="viewSent" hidden>
@@ -1202,7 +1304,7 @@ function buildFromPayload(d){
   }else if(d.mode==='sl'){
     const list=arr(d.segs).filter(x=>x&&typeof x.t==='string'&&isFinite(+x.s)&&isFinite(+x.e)).map(x=>({s:+x.s,e:+x.e,t:x.t,ts:Array.isArray(x.ts)?x.ts.map(Number):undefined,tx:x.tx?1:0,zh:typeof x.zh==='string'?x.zh:undefined}));
     if(!list.length)return null;
-    return {list,timing:TIMING[d.timing]?d.timing:'cue',src:'分享的字幕',punct:true,len:+d.len||0,diag:'由其他裝置分享'};
+    return {list,timing:TIMING[d.timing]?d.timing:'cue',src:'分享的字幕',punct:true,len:+d.len||0,diag:'由其他裝置分享',units:cleanUnits(d.units)};
   }else if(d.mode==='segs'){
     const all=arr(d.segs);
     const fr=all.map((x,i)=>({s:+x.s,e:x.e!=null?+x.e:(all[i+1]?+all[i+1].s:+x.s+4),t:String(x.t||'')})).filter(x=>isFinite(x.s));
@@ -1218,6 +1320,7 @@ function applyBuilt(b){
   if(b.len)meta.len=b.len;
   meta.segMode=cfg.len; meta.punct=!!b.punct; meta.algo=63;
   meta.diag=b.diag||'';
+  if(b.units)meta.units=b.units;
   applySegs(b.list,'已匯入'+b.src+'，共 '+b.list.length+' 句'+(b.punct&&cfg.len==='full'?'完整句子':'')+'。'+(b.punct?'':'這份字幕沒有標點，目前是依停頓推測的句子；要變成完整句子，按「交給 Claude 補成完整句子」。')+(b.timing==='coarse'?TIMING.coarse[1]:''),b.timing);
   $('#imp').open=(!b.punct||b.timing==='coarse')&&!narrow();
 }
@@ -1533,6 +1636,7 @@ function updateStarIndex(){if(vid)setStarCount(vid,segs.filter(g=>g.star).length
 function loadVideo(id,opt){
   opt=opt||{};
   stopAll(); showErr(''); closeSheet(); closeHelper(); if(splitMode)exitSplit();
+  U.id=null; U.open=null; U.f=0; U.nsel=0;
   vid=id; recs.clear(); pendingBuilt=null; const d=loadData(id); segs=d.segs; meta=d.meta||{};
   cur=segs.length?0:-1; repsDone=0; markStart=null; resetDict();
   if(opt.sid){const i=segs.findIndex(g=>g.id===opt.sid);if(i>=0)cur=i}
@@ -1887,7 +1991,9 @@ function togglePlay(){
   if(segs.length)practice(Math.max(cur,0));
   else if(playerReady){mode='free';player.playVideo();renderPlayIcon()}
 }
-function go(d){if(!segs.length)return;practice(Math.min(segs.length-1,Math.max(0,(cur<0?0:cur)+d)))}
+function go(d){if(!segs.length)return;
+  if(U.id){for(let k=cur+d;k>=0&&k<segs.length;k+=d)if(uIn(segs[k])){practice(k);return}return}
+  practice(Math.min(segs.length-1,Math.max(0,(cur<0?0:cur)+d)))}
 
 /* word highlight that follows the audio */
 let hlIdx=-2,hlSeg=-1;
@@ -2081,7 +2187,7 @@ function renderChunkBtn(){
 }
 function renderMbar(){
   const bar=$('#mbar');if(!bar)return;
-  const show=narrow()&&!!vid&&segs.length>0&&!$('#viewPractice').hidden&&!transportVisible&&$('#sheet').hidden&&$('#helper').hidden&&$('#exporter').hidden;
+  const show=narrow()&&!!vid&&segs.length>0&&curView==='practice'&&!(U.id&&U.step!==3)&&!transportVisible&&$('#sheet').hidden&&$('#helper').hidden&&$('#exporter').hidden;
   bar.hidden=!show; document.body.classList.toggle('has-mbar',show);
   if(!show)return;
   const g=segs[cur];
@@ -2095,7 +2201,7 @@ function renderPlayIcon(){
   const on=mode!=='idle';
   $('#playicon').innerHTML=on?STOP:PLAY;
   $('#bplay').setAttribute('aria-label',on?'停止':(cfg.mode==='dict'?'再聽一次':'開始循環'));
-  updateBlind(); renderMbar();
+  updateBlind(); renderMbar(); unitPlayHook();
 }
 function updateBlind(){
   const g=segs[cur], playing=mode==='loop'||mode==='gap'||mode==='once';
@@ -2175,7 +2281,7 @@ function renderRec(){
   $('#brec').setAttribute('aria-label',recording?'停止錄音':'錄音');
   $('#recrow').hidden=cfg.mode==='dict'||!recs.has(cur);
 }
-function visible(g){return filter==='all'||(filter==='star'&&g.star)||(filter==='todo'&&!g.done)}
+function visible(g){return uIn(g)&&(filter==='all'||(filter==='star'&&g.star)||(filter==='todo'&&!g.done))}
 function renderList(){
   const ul=$('#list'); ul.textContent='';
   const frag=document.createDocumentFragment(); let shown=0;
@@ -2200,9 +2306,10 @@ function markList(scroll){
   if(scroll){const top=li.offsetTop,bot=top+li.offsetHeight;if(top<ul.scrollTop||bot>ul.scrollTop+ul.clientHeight)ul.scrollTop=top-ul.clientHeight/3}
 }
 function renderProgress(){
-  const n=segs.length, d=segs.filter(g=>g.done).length;
+  const S=segs.filter(uIn), n=S.length, d=S.filter(g=>g.done).length;
   $('#progtext').textContent=d+' / '+n+' 已練';
   $('#progbar').style.width=(n?100*d/n:0)+'%';
+  if(U.id){const c=$('#ustep3n');if(c&&U.step<=3)c.textContent=d+' / '+n+' 句';renderUact()}
 }
 const MODES=[['repeat','聽後跟說'],['overlap','同步跟讀'],['shadow','延遲跟讀'],['dict','聽寫']];
 const MODE_HINT={
@@ -2238,7 +2345,7 @@ function renderSettings(){
   $('#cauto').checked=cfg.auto; $('#cblind').checked=cfg.blind; $('#crecsync').checked=cfg.recSync; $('#chl').checked=cfg.hl; $('#clink').checked=cfg.link;
 }
 function renderLen(){$('#slen').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l===(cfg.len||'full')))}
-function renderAll(){renderLen();renderSettings();renderModeUI();renderCurrent();renderList();markList(true);renderProgress();renderPlayIcon();renderAccentChip()}
+function renderAll(){renderLen();renderSettings();renderModeUI();renderCurrent();renderList();markList(true);renderProgress();renderPlayIcon();renderAccentChip();renderUnitUI();$('#ucount').textContent=uAll().length;if(curView==='units')renderUnits();else if(curView==='notes')renderNotes()}
 
 /* ---------- sentence structure ---------- */
 function roleClass(r){r=String(r||'').toUpperCase();return r.startsWith('S')?'s':r.startsWith('V')?'v':(r.startsWith('O')||r==='DO'||r==='IO')?'o':r.startsWith('C')&&!r.startsWith('CONJ')?'c':(r.startsWith('M')||r.startsWith('A'))?'m':'x'}
@@ -2701,10 +2808,11 @@ function renderExporter(){
 
 
 /* ---------- Claude helper (uses the person's own Claude chat) ---------- */
-const TASKS=[['punct','補標點斷句'],['zh','翻譯'],['an','句構分析'],['word','單字解說'],['acc','口音判斷']];
+const TASKS=[['unit','學習重點'],['punct','補標點斷句'],['zh','翻譯'],['an','句構分析'],['word','單字解說'],['acc','口音判斷']];
 let helper={task:'an',opts:{},prompt:'',ctx:null};
 const P_HEAD='（這是我的英文跟讀練習工具 Shadow Loop 產生的請求。請照格式回覆，我會把你的回覆貼回工具裡。）\n\n';
 function buildTask(task,opts){
+  if(task==='unit')return unitTask(opts);
   const title=meta.title||'', ch=meta.author||'';
   if(task==='punct'){
     if(!segs.length)return {err:'目前沒有字幕。'};
@@ -2823,6 +2931,7 @@ function importTask(task,text,ctx){
     return 'Claude 斷句已匯入。'+(full?'':'Claude 處理到 '+fmt(cover)+'，再執行一次「補標點斷句」就會接著做後面。');
   }
   const data=parseJSON(text);
+  if(task==='unit')return importUnits(data,ctx);
   if(task==='zh'){
     let n=0; for(const it of arr(data))if(segs[it.i]&&typeof it.zh==='string'){segs[it.i].zh=it.zh;segs[it.i].zhSrc='claude';n++}
     if(!n)throw new Error('沒有對上任何句子。');
@@ -2865,6 +2974,9 @@ function renderHelper(){
     h('input',{type:'checkbox',checked:helper.opts.all?true:null,onchange:e=>{helper.opts.all=e.target.checked;renderHelper()}}),'包含已經由 Claude 翻譯過的句子'));
   if(helper.task==='punct'&&meta.punctUntil)box.appendChild(h('label',{class:'note',style:'display:flex;gap:6px;align-items:center'},
     h('input',{type:'checkbox',checked:helper.opts.restart?true:null,onchange:e=>{helper.opts.restart=e.target.checked;renderHelper()}}),'從頭重新處理（不接續上次進度）'));
+  if(helper.task==='unit'&&uAll().length&&meta.units.until)box.appendChild(h('label',{class:'note',style:'display:flex;gap:6px;align-items:center'},
+    h('input',{type:'checkbox',checked:helper.opts.restart?true:null,onchange:e=>{helper.opts.restart=e.target.checked;renderHelper()}}),'從頭重新分析（不接續上次進度）'));
+  if(helper.task==='unit'&&segs.length&&meta.punct===false)box.appendChild(h('div',{class:'segnote'},h('span',null,'這份字幕沒有標點，句子是推測的。建議先做「補標點斷句」，重點的切點和原句會準很多。')));
   if(t.err){box.appendChild(h('p',{class:'err'},t.err));return}
   box.appendChild(h('p',{style:'margin:0'},t.desc));
   const pv=h('textarea',{readonly:true,'aria-label':'提示詞內容'}); pv.value=helper.prompt;
@@ -2888,6 +3000,362 @@ function renderHelper(){
 }
 
 
+
+/* =====================================================================
+   學習重點 (v6.4): Claude reads the numbered transcript and answers with sentence
+   numbers only. Times and English text always come from our own sentences, so a
+   learning point starts and ends on a whole sentence and quotes can't be invented.
+   Ranges are kept as times (not indexes): they survive splitting, merging and re-cutting.
+   ===================================================================== */
+/* UNITS-CORE-START */
+const isInt=x=>typeof x==='number'&&isFinite(x)&&Math.floor(x)===x;
+const toInt=x=>{const n=typeof x==='string'?Number(x.replace(/[^\d.-]/g,'')||NaN):x;return isInt(n)?n:null};
+/* data: Claude's JSON. S: all sentences. lo..hi: the sentence numbers (1-based) that were sent. */
+function checkUnits(data,S,lo,hi){
+  const warns=[], str=(x,n)=>typeof x==='string'?x.replace(/\s+/g,' ').trim().slice(0,n):'';
+  const rng=o=>{let a=toInt(o&&o.from),b=toInt(o&&o.to);if(a==null||b==null||a>b||b<lo||a>hi)return null;return [Math.max(a,lo),Math.min(b,hi)]};
+  let bad=0,cut=0;
+  const raw=[];
+  for(const u of (Array.isArray(data&&data.units)?data.units:[])){const r=rng(u);if(!r||!str(u.title,80)){bad++;continue}raw.push({a:r[0],b:r[1],u})}
+  raw.sort((x,y)=>x.a-y.a||y.b-x.b);
+  const units=[];
+  for(const x of raw){const p=units[units.length-1];if(p&&x.a<=p.b){cut++;x.a=p.b+1}if(x.a<=x.b)units.push(x)}
+  if(!units.length)throw new Error('這份回覆裡沒有可以用的學習重點。請確認貼上的是整個 code block。');
+  /* who owns each sentence: a unit, a skipped part, or nobody */
+  const own=new Array(hi-lo+1).fill(null);
+  for(const x of units)for(let i=x.a;i<=x.b;i++)own[i-lo]=x;
+  for(const k of (Array.isArray(data.skip)?data.skip:[])){const r=rng(k);if(!r)continue;const o={skip:1,label:str(k.label,20)||'略過'};for(let i=r[0];i<=r[1];i++)if(!own[i-lo])own[i-lo]=o}
+  /* where does the next batch start? */
+  let until=null;
+  let last=hi;while(last>=lo&&!own[last-lo])last--;
+  const nx=toInt(data.next);
+  if(nx!=null&&nx>last&&nx<=hi)until=nx;
+  else if(hi-last>Math.max(15,(hi-lo+1)*0.1))until=last+1;
+  else if(hi<S.length)until=last+1;
+  const end=until!=null?until-1:hi;
+  /* sentences Claude forgot: one or two join the neighbour, more are listed as 未歸類 */
+  let lost=0;
+  for(let i=lo;i<=end;){
+    if(own[i-lo]){i++;continue}
+    let j=i;while(j<end&&!own[j+1-lo])j++;
+    const n=j-i+1,p=i>lo?own[i-1-lo]:null,q=j<end?own[j+1-lo]:null;lost+=n;
+    let to=null;
+    if(n<=2&&p&&!p.skip){p.b=j;to=p}else if(n<=2&&q&&!q.skip){q.a=i;to=q}else to={skip:1,label:j===hi&&hi===S.length?'結尾':'未歸類'};
+    for(let k=i;k<=j;k++)own[k-lo]=to;
+    i=j+1;
+  }
+  const skips=[];
+  for(let i=lo;i<=end;i++){const o=own[i-lo];if(!o||!o.skip)continue;const p=skips[skips.length-1];if(p&&p.o===o&&p.b===i-1)p.b=i;else skips.push({o,a:i,b:i})}
+  let nosrc=0;
+  const T=(a,b)=>[S[a-1].s,S[b-1].e];
+  const outU=units.map(x=>{
+    const u=x.u,pts=[];
+    for(const p of (Array.isArray(u.points)?u.points:[]).slice(0,8)){
+      const zh=str(p&&(p.zh||p.text),300);if(!zh)continue;
+      let L=(Array.isArray(p.lines)?p.lines:[p.line!=null?p.line:p.lines]).map(toInt).filter(n=>n!=null&&n>=x.a&&n<=x.b);
+      L=[...new Set(L)].sort((m,n)=>m-n).slice(0,3);
+      if(!L.length)nosrc++;
+      pts.push({zh,at:L.map(n=>T(n,n))});
+    }
+    const words=(Array.isArray(u.words)?u.words:[]).map(w=>typeof w==='string'?{en:str(w,60),zh:''}:{en:str(w&&w.en,60),zh:str(w&&w.zh,60)}).filter(w=>w.en).slice(0,8);
+    const [s,e]=T(x.a,x.b);
+    return {s,e,title:str(u.title,80),main:str(u.main,200),learn:str(u.learn,160),pattern:str(u.pattern,200),words,pts};
+  });
+  const outK=skips.map(k=>{const [s,e]=T(k.a,k.b);return {s,e,label:k.o.label}});
+  if(bad)warns.push(bad+' 個重點的句號不存在，已略過');
+  if(cut)warns.push(cut+' 處範圍重疊，已修正');
+  if(lost)warns.push(lost+' 句沒有分到任何重點，已自動處理');
+  if(nosrc)warns.push(nosrc+' 條重點找不到出處，已標示出來');
+  return {units:outU,skips:outK,until:until!=null?S[until-1].s:0,gist:str(data.gist,400),warns};
+}
+/* UNITS-CORE-END */
+/* units that came from a file (another device): keep only well-formed values */
+function cleanUnits(x){
+  if(!x||typeof x!=='object'||!Array.isArray(x.units))return null;
+  const st=v=>typeof v==='string'?v.slice(0,400):'',ok=o=>o&&isFinite(+o.s)&&isFinite(+o.e)&&+o.e>+o.s;
+  const units=x.units.filter(ok).map(u=>({id:uid(),s:+u.s,e:+u.e,title:st(u.title)||'學習重點',main:st(u.main),learn:st(u.learn),pattern:st(u.pattern),doneAt:+u.doneAt||0,step:+u.step||0,
+    words:arr(u.words).filter(w=>w&&w.en).map(w=>({en:st(w.en),zh:st(w.zh)})),
+    pts:arr(u.pts).filter(p=>p&&p.zh).map(p=>({zh:st(p.zh),at:arr(p.at).filter(r=>Array.isArray(r)&&isFinite(+r[0])&&isFinite(+r[1])).map(r=>[+r[0],+r[1]])}))}));
+  return units.length?{v:1,gist:st(x.gist),units,skips:arr(x.skips).filter(ok).map(k=>({s:+k.s,e:+k.e,label:st(k.label)||'略過'})),until:+x.until||0,pick:[],warns:[]}:null;
+}
+function durZh(t){t=Math.max(0,Math.round(t));const m=Math.floor(t/60),s=t%60;return m?m+' 分 '+pad(s)+' 秒':s+' 秒'}
+const uLen=u=>u.e-u.s;
+const inR=(g,s,e)=>{const m=(g.s+g.e)/2;return m>=s&&m<e+0.001};
+const uAll=()=>meta.units&&arr(meta.units.units)||[];
+const uSents=u=>{const out=[];segs.forEach((g,i)=>{if(inR(g,u.s,u.e))out.push(i)});return out};
+/* sentences behind one point (after re-cutting, a point may sit inside a longer sentence) */
+function ptSents(p){
+  const out=[];
+  for(const [s,e] of arr(p.at)){let hit=false;segs.forEach((g,i)=>{if(inR(g,s,e)){hit=true;if(!out.includes(i))out.push(i)}});
+    if(!hit){const m=(s+e)/2,i=segs.findIndex(g=>g.s<=m&&g.e>=m);if(i>=0&&!out.includes(i))out.push(i)}}
+  return out.sort((a,b)=>a-b);
+}
+const lineNo=L=>L.length>1&&L[L.length-1]-L[0]===L.length-1?(L[0]+1)+'–'+(L[L.length-1]+1):L.map(i=>i+1).join('、');
+const U_WORDS=7000;   /* words per batch */
+function unitTask(opts){
+  if(!segs.length)return {err:'目前沒有字幕。先載入影片並匯入字幕。'};
+  const old=meta.units, cont=old&&old.until&&!opts.restart;
+  let lo=1;if(cont){const k=segs.findIndex(g=>g.s>=old.until-0.05);if(k>0)lo=k+1}
+  let hi=lo-1,w=0;while(hi<segs.length&&(w<U_WORDS||hi<lo)){w+=toks(segs[hi].t).length;hi++}
+  if(segs.length-hi<15)hi=segs.length;
+  const part=lo>1||hi<segs.length;
+  const body=[];for(let i=lo;i<=hi;i++)body.push('['+i+'] '+clock(segs[i-1].s)+' '+segs[i-1].t);
+  return {desc:(cont?'從 '+clock(segs[lo-1].s)+' 接續上次的進度：':'')+'請 Claude 讀完'+(part?'第 '+lo+'–'+hi+' 句':'整篇逐字稿（'+segs.length+' 句）')+'，依內容切出長短不同的學習重點，並附上中文摘要。'+(hi<segs.length?'影片很長，會分批做；匯入後再執行一次就會接著做。':''),
+    ctx:{lo,hi,total:segs.length,v:vid,cont},
+    prompt:P_HEAD+`下面是一支 YouTube 影片的英文逐字稿${part?'（全部 '+segs.length+' 句中的第 '+lo+'–'+hi+' 句）':''}，每行格式是「[句號] 時間 句子」。
+我是在台灣準備 TOEIC、程度初中級的成人。請先讀完全部內容，再把影片切成幾個「學習重點」，讓我挑選想學的部分。
+
+切法：
+1. 依內容切：一個重點講完才切，所以每段長度不同，不要平均分配。最短約 30 秒；超過約 6 分鐘時，在自然的轉折處切成兩個。
+2. 只用句號標示範圍，from 和 to 都包含在內。範圍不能重疊，每一句都要屬於某個重點或 skip。
+3. 開場寒暄、閒聊、業配、請人訂閱、結尾這類沒有學習價值的片段放進 skip。
+4. 每個重點寫 2–5 條 points。每一條都要是影片真的說過的內容，並在 lines 填入支持它的句號（1–3 個，必須在該重點的範圍內）。不要推論，也不要補充影片沒說的事。
+5. 中文一律用繁體中文（台灣用語），簡潔具體，寫出講者說了什麼，不要寫「講者談到…」這種空話。
+${part?'6. 這一批的最後一個主題如果還沒講完，不要輸出它，並在 next 填它開頭的句號；講完了就填 null。\n':''}
+只輸出一個 JSON code block：
+{
+ "video": "${vid}", "total": ${segs.length},
+ "gist": "全片大意，2–3 句${cont?'（涵蓋前面已分析的部分）':''}",
+ "units": [{
+   "from": 1, "to": 36,
+   "title": "重點標題，15 字以內",
+   "main": "一句話結論",
+   "learn": "這段可以學的英文，例如「委婉提出要求：Ask for permission to…」",
+   "pattern": "這段出現的一個實用句型（附中文意思）",
+   "words": [{"en": "這段出現的用語", "zh": "意思"}],
+   "points": [{"zh": "一條具體的重點", "lines": [10]}]
+ }],
+ "skip": [{"from": 37, "to": 40, "label": "閒聊"}],
+ "next": null
+}
+words 每段 2–4 個。
+
+影片：${meta.title||''}
+${cont?'前面已分析的大意：'+(old.gist||'')+'\n前面的重點：'+uAll().filter(u=>u.s<old.until).map(u=>u.title).join('、')+'\n':''}---
+${body.join('\n')}`};
+}
+function importUnits(data,ctx){
+  if(!data||Array.isArray(data)||!Array.isArray(data.units))throw new Error('格式不對。請複製 Claude 回覆中「整個 code block」再貼一次。');
+  if(ctx.v!==vid||(typeof data.video==='string'&&data.video&&data.video!==vid))throw new Error('這份回覆是另一支影片的。請先載入那支影片再匯入。');
+  if(ctx.total!==segs.length||(toInt(data.total)!=null&&toInt(data.total)!==segs.length))throw new Error('句子數和分析時不同（可能重新切過句），句號會對不上。請重新複製提示詞再做一次。');
+  const r=checkUnits(data,segs,ctx.lo,ctx.hi), old=meta.units;
+  const start=segs[ctx.lo-1].s-0.05;
+  const keepU=ctx.cont&&old?arr(old.units).filter(u=>u.s<start):[], keepK=ctx.cont&&old?arr(old.skips).filter(u=>u.s<start):[];
+  /* keep learning progress when a point covers (nearly) the same part as before */
+  if(old)for(const u of r.units){const o=arr(old.units).find(x=>Math.min(x.e,u.e)-Math.max(x.s,u.s)>0.8*Math.max(uLen(x),uLen(u)));if(o){if(o.doneAt)u.doneAt=o.doneAt;if(o.step)u.step=o.step}}
+  for(const u of r.units)u.id=uid();
+  const units=keepU.concat(r.units);
+  meta.units={v:1,gist:r.gist||(old&&old.gist)||'',units,skips:keepK.concat(r.skips),until:r.until,pick:old&&ctx.cont?arr(old.pick):[],warns:r.warns};
+  U.id=null;U.open=null;U.f=0;save();
+  const L=units.map(uLen),sk=meta.units.skips.reduce((a,k)=>a+k.e-k.s,0);
+  closeHelper();showView('units');scrollTo(0,0);
+  return '找到 '+units.length+' 個學習重點，最短 '+durZh(Math.min(...L))+'，最長 '+durZh(Math.max(...L))+(sk?'；略過 '+durZh(sk):'')+'。'+(r.until?'分析到 '+clock(r.until)+'，還可以繼續。':'');
+}
+
+/* ---------- 挑選學習重點 ---------- */
+/* U: id = learning point being studied (null: none), step 1–5, sum = summary shown?, pos = where whole-playback stopped */
+const U={id:null,step:1,sum:false,pos:null,cb:null,open:null,f:0,nsel:0,pt:null};
+const uCur=()=>U.id?uAll().find(u=>u.id===U.id)||null:null;
+const uIn=g=>{const u=uCur();return !u||inR(g,u.s,u.e)};
+const U_F=[['全部',()=>true],['約 1 分鐘',u=>uLen(u)<90],['2–3 分鐘',u=>uLen(u)>=90&&uLen(u)<180],['3 分鐘以上',u=>uLen(u)>=180]];
+function pickToggle(id){const M=meta.units,p=arr(M.pick);M.pick=p.includes(id)?p.filter(x=>x!==id):p.concat(id);save();renderUnits()}
+function unitBar(){
+  const M=meta.units,U0=uAll(),pk=arr(M.pick),parts=[];
+  U0.forEach((u,i)=>parts.push({s:u.s,e:u.e,n:i+1,on:pk.includes(u.id)}));arr(M.skips).forEach(k=>parts.push({s:k.s,e:k.e}));
+  if(M.until&&segs.length)parts.push({s:M.until,e:segs[segs.length-1].e});
+  parts.sort((a,b)=>a.s-b.s);
+  return h('div',{class:'utl',role:'img','aria-label':'時間軸：'+U0.length+' 個學習重點，已選 '+pk.length+' 個'},
+    parts.map(p=>{const d=h('div',{class:(p.n?'':'sk')+(p.on?' on':'')},p.n||'');d.style.flexGrow=Math.max(1,p.e-p.s);return d}));
+}
+function askUnits(restart){openHelper('unit',restart?{restart:true}:{})}
+function renderUnits(){
+  const box=$('#viewUnits');const y=scrollY,fk=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.fk:null;box.textContent='';
+  const M=meta.units,list=uAll();
+  if(!vid||!segs.length){
+    box.appendChild(h('div',{class:'card'},h('h2',{class:'uh1'},'學習重點'),h('p',{style:'margin:0'},vid?'這支影片還沒有字幕。先到「練習」匯入字幕，再回來找學習重點。':'先在上方載入一支影片並匯入字幕，再回來找學習重點。'),
+      h('div',{class:'recrow'},h('button',{class:'btn primary',onclick:()=>showView('practice')},'到「練習」'))));return}
+  if(!list.length){
+    box.appendChild(h('div',{class:'card'},h('h2',{class:'uh1'},'把這支影片切成學習重點'),
+      h('p',{style:'margin:0'},'Claude 會讀完整篇逐字稿，依內容切成長短不同的段落，附上中文摘要和可以學的句型。你只要挑想學的部分。'),
+      meta.punct===false?h('div',{class:'segnote'},h('span',null,'這份字幕沒有標點，句子是推測的。先請 Claude 補成完整句子，重點的切點和原句會準很多。'),h('button',{class:'btn small claude',onclick:()=>openHelper('punct')},'先補成完整句子')):null,
+      h('div',{class:'recrow'},h('button',{class:'btn claude solid',onclick:()=>askUnits()},'用 Claude 找出學習重點'),h('span',{class:'note'},'用你自己的 Claude 帳號，複製、貼上各一次。'))));return}
+  const pk=arr(M.pick),L=list.map(uLen);
+  box.appendChild(h('div',{class:'card'},
+    h('div',null,h('h2',{class:'uh1'},meta.title||'學習重點'),h('p',{class:'note',style:'margin:4px 0 0'},segs.length+' 句，'+list.length+' 個學習重點，最短 '+durZh(Math.min(...L))+'，最長 '+durZh(Math.max(...L))+'。')),
+    h('div',{class:'ugist'},M.gist?h('p',null,h('b',null,'全片大意：'),M.gist):h('span'),h('button',{class:'btn',onclick:()=>showView('notes')},'看各段重點整理')),
+    h('div',null,unitBar(),h('div',{class:'utx note'},h('span',null,clock(segs[0].s)),h('span',null,arr(M.skips).length?'藍色是已選的重點，沒有編號的片段已略過':'藍色是已選的重點'),h('span',null,clock(segs[segs.length-1].e)))),
+    M.until?h('div',{class:'segnote'},h('span',null,'目前分析到 '+clock(M.until)+'，後面還沒分析。'),h('button',{class:'btn small claude',onclick:()=>askUnits()},'繼續分析後面')):null,
+    arr(M.warns).length?h('p',{class:'note',style:'margin:0'},'匯入時的檢查結果：'+M.warns.join('；')+'。'):null));
+  const c=h('div',{class:'card ucard'});
+  c.appendChild(h('div',{class:'uhead'},h('h3',null,'挑選想學的重點'),
+    h('div',{class:'seg',role:'group','aria-label':'依長度篩選'},U_F.map(([t,fn],i)=>{const n=list.filter(fn).length;return n||!i?h('button',{class:U.f===i?'on':null,'aria-pressed':String(U.f===i),'data-fk':'f'+i,onclick:()=>{U.f=i;renderUnits()}},t+'（'+n+'）'):null}))));
+  list.forEach((u,i)=>{
+    if(!U_F[U.f][1](u))return;
+    const on=pk.includes(u.id),open=U.open===u.id,S=uSents(u),dn=S.filter(k=>segs[k].done).length;
+    c.appendChild(h('div',{class:'urow'+(on?' on':'')},
+      h('label',null,h('input',{type:'checkbox',checked:on||null,'data-fk':'c'+u.id,onchange:()=>pickToggle(u.id)}),h('span',{class:'ulen'},durZh(uLen(u))),
+        h('span',{class:'utt'},h('b',null,(i+1)+'. '+u.title),u.learn?h('span',{class:'note'},'可以學：'+u.learn):null)),
+      h('div',{class:'uinfo note'},clock(u.s)+'–'+clock(u.e),h('br'),S.length+' 句',u.doneAt?h('b',{class:'uok'},'，已學過'):dn?h('b',null,'，已練 '+dn+' 句'):null),
+      h('button',{class:'btn small','aria-expanded':String(open),'data-fk':'o'+u.id,onclick:()=>{U.open=open?null:u.id;renderUnits()}},open?'收起摘要':'看摘要'),
+      h('button',{class:'btn small ugo',onclick:()=>openUnit(u.id)},'學習'),
+      open?h('div',{class:'uopen'},u.main?h('p',null,h('b',null,u.main)):null,h('ul',null,u.pts.map(p=>h('li',null,p.zh)))):null));
+  });
+  c.appendChild(h('p',{class:'note',style:'margin:0'},'摘要由 Claude 依字幕歸納，沒有分析畫面內容。　',h('button',{class:'ulink',onclick:()=>askUnits(true)},'重新分析')));
+  box.appendChild(c);
+  const sel=list.filter(u=>pk.includes(u.id));
+  box.appendChild(h('div',{class:'ubottom'},h('b',null,sel.length?'已選 '+sel.length+' 個，共 '+durZh(sel.reduce((a,u)=>a+uLen(u),0)):'勾選想學的重點'),
+    h('button',{class:'btn primary',disabled:!sel.length||null,onclick:()=>openUnit((sel.find(u=>!u.doneAt)||sel[0]).id)},'開始學習')));
+  if(fk){const el=box.querySelector('[data-fk="'+fk+'"]');if(el)el.focus({preventScroll:true})}
+  scrollTo(0,y);
+}
+
+/* ---------- 重點學習（在練習畫面裡，只練這一段） ---------- */
+const U_STEP=[['整段聽一遍','不看字幕'],['對照摘要','打開中文摘要'],['逐句跟讀',''],['整段再聽','確認聽懂'],['完成重點','記錄進度']];
+function openUnit(id){
+  const u=uAll().find(x=>x.id===id);if(!u)return;
+  stopAll();U.id=id;U.pos=null;
+  if(filter!=='all'){filter='all';$('#sfilter').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f==='all'))}
+  const S=uSents(u);if(S.length)select(S.find(i=>!segs[i].done)!=null?S.find(i=>!segs[i].done):S[0]);
+  showView('practice');
+  setUStep(u.doneAt||!u.step||u.step>4?1:u.step);
+  scrollTo(0,0);
+}
+function leaveUnit(){if(!U.id)return;stopAll();U.id=null;renderUnitUI();renderList();markList(true);renderProgress();renderMbar()}
+function setUStep(n){
+  const u=uCur();if(!u)return;
+  stopAll();if(splitMode)exitSplit();
+  U.step=n;U.pos=null;U.sum=n===2||n===3;
+  if(n===5){u.doneAt=Date.now();u.step=0}else u.step=n;
+  save();renderUnitUI();renderList();markList(true);renderProgress();renderMbar();
+}
+const uPlaying=()=>mode==='once'&&!!win&&!!U.cb&&win.cb===U.cb;
+function playUnit(from){
+  const u=uCur();if(!u)return;
+  if(uPlaying()){stopAll();return}
+  const S=uSents(u);if(!S.length)return;
+  const a=segs[S[0]].s,b=segs[S[S.length-1]].e,st=from!=null&&from>a+1&&from<b-1?from:a;
+  U.cb=()=>{U.pos=null;U.heard=true;renderUact()};U.heard=false;
+  startWin(st+OFF(),b+OFF(),'once',{cb:U.cb});renderUact();
+}
+function renderUnitUI(){
+  const u=uCur(),on=!!u,b=document.body;
+  $('#ubar').hidden=!on;$('#uact').hidden=!on;$('#usum').hidden=!on||!(U.step===2||U.step===3);
+  b.classList.toggle('um',on);for(let i=1;i<=5;i++)b.classList.toggle('us'+i,on&&U.step===i);
+  if(!on)return;
+  const all=uAll(),i=all.indexOf(u),S=uSents(u),dn=S.filter(k=>segs[k].done).length;
+  const bar=$('#ubar');bar.textContent='';
+  bar.append(h('div',{class:'ubtop'},h('div',{class:'ubt'},h('button',{class:'ulink',onclick:()=>{stopAll();showView('units')}},'回到重點清單'),
+      h('h2',{class:'uh1'},'重點 '+(i+1)+'：'+u.title),h('p',{class:'note',style:'margin:2px 0 0'},clock(u.s)+'–'+clock(u.e)+'，'+durZh(uLen(u))+'，'+S.length+' 句')),
+    h('div',{class:'recrow'},h('button',{class:'btn small',disabled:i<1||null,onclick:()=>openUnit(all[i-1].id)},'上一個重點'),h('button',{class:'btn small',disabled:i>=all.length-1||null,onclick:()=>openUnit(all[i+1].id)},'下一個重點'),
+      h('button',{class:'btn small',onclick:leaveUnit},'改練整支影片'))),
+    h('nav',{class:'usteps','aria-label':'學習步驟'},U_STEP.map(([t,s],k)=>{const n=k+1,done=n<U.step;
+      return h('button',{class:n===U.step?'on':done?'done':null,'aria-current':n===U.step?'step':null,onclick:()=>setUStep(n)},h('b',{'data-n':n},n+'. '+t),h('small',{id:n===3?'ustep3n':null},done?'已完成':n===3?dn+' / '+S.length+' 句':s))})),
+    h('p',{class:'ustepm'},h('b',null,'步驟 '+U.step+'：'+U_STEP[U.step-1][0])));
+  renderUsum(u);renderUact();
+}
+function renderUsum(u){
+  const box=$('#usum');box.textContent='';
+  box.appendChild(h('div',{class:'row'},h('h3',null,'中文摘要'),h('button',{class:'btn small','aria-expanded':String(U.sum),onclick:()=>{U.sum=!U.sum;renderUsum(u)}},U.sum?'隱藏':'顯示')));
+  if(!U.sum){box.appendChild(h('p',{class:'note',style:'margin:0'},'先試著用自己的話說出大意，再打開對照。'));return}
+  if(u.main)box.appendChild(h('p',{class:'umain'},u.main));
+  box.appendChild(h('ol',null,u.pts.map(p=>{const L=ptSents(p);return h('li',null,p.zh+' ',L.length?h('button',{class:'ulink',onclick:()=>{if(U.step===3)practice(L[0]);else playRange(L)}},'聽第 '+lineNo(L)+' 句'):h('span',{class:'note'},'（找不到出處）'))})));
+  if(u.pattern)box.appendChild(h('p',{class:'note',style:'margin:0'},'句型：'+u.pattern));
+}
+function playRange(L,cb){startWin(segs[L[0]].s+OFF(),segs[L[L.length-1]].e+OFF(),'once',{cb:cb||(()=>{})})}
+function renderUact(){
+  const u=uCur(),box=$('#uact');if(!u||box.hidden)return;
+  const S=uSents(u),play=uPlaying(),dn=S.filter(k=>segs[k].done).length,n=U.step,foc=box.contains(document.activeElement);
+  box.textContent='';
+  const next=(t,k)=>h('button',{class:'btn'+(U.heard&&!play||n===3&&dn>=S.length?' primary':''),onclick:()=>setUStep(k)},t);
+  const pb=h('button',{class:'btn'+(U.heard&&!play?'':' primary'),onclick:()=>playUnit(U.pos)},play?'停止':U.pos!=null?'從 '+clock(U.pos)+' 繼續':U.heard?'再聽一遍':'播放整段');
+  const again=!play&&U.pos!=null?h('button',{class:'btn',onclick:()=>playUnit()},'從頭播放'):null;
+  const bar=h('div',{class:'prog'},h('span',{id:'uprog'}));
+  if(n===1)box.append(h('p',null,'先不看字幕，專心聽完整段，試著抓大意。'),bar,h('div',{class:'recrow'},pb,again,next('聽完了，對照摘要',2)));
+  else if(n===2)box.append(h('p',null,'你聽到的大意，和中文摘要一樣嗎？不一樣的地方，按「聽第幾句」再確認。'),bar,h('div',{class:'recrow'},pb,again,next('開始逐句跟讀',3)));
+  else if(n===3)box.append(h('p',null,'只練這一段的 '+S.length+' 句，已練 '+dn+' 句。'),h('div',{class:'recrow'},next('跟讀完了，整段再聽',4)));
+  else if(n===4)box.append(h('p',null,'不看中文和字幕，再聽一次整段。這次聽懂了多少？'),bar,h('div',{class:'recrow'},pb,again,next('完成這個重點',5)));
+  else{
+    const all=uAll(),pk=arr(meta.units.pick),nx=all.find(x=>pk.includes(x.id)&&!x.doneAt)||null,st=S.filter(k=>segs[k].star).length;
+    box.append(h('p',{class:'umain'},'完成了：'+u.title),h('p',null,'跟讀 '+dn+' / '+S.length+' 句'+(st?'，收藏 '+st+' 句':'')+'。全片已學 '+all.filter(x=>x.doneAt).length+' / '+all.length+' 個重點。'),
+      h('div',{class:'recrow'},nx?h('button',{class:'btn primary',onclick:()=>openUnit(nx.id)},'下一個已選重點：'+nx.title):null,h('button',{class:'btn'+(nx?'':' primary'),onclick:()=>showView('units')},'回到重點清單'),h('button',{class:'btn',onclick:()=>setUStep(3)},'再練一次')));
+  }
+  if(foc){const b=box.querySelector('button');if(b)b.focus({preventScroll:true})}
+  uProg();
+}
+function uProg(){
+  const u=uCur(),el=$('#uprog');if(!u||!el)return;
+  if(uPlaying()&&win.armed){const t=now()-OFF();U.pos=t;el.style.width=Math.max(0,Math.min(100,100*(t-u.s)/uLen(u)))+'%'}
+  else el.style.width=U.heard&&U.pos==null?'100%':U.pos!=null?Math.max(0,Math.min(100,100*(U.pos-u.s)/uLen(u)))+'%':'0%';
+}
+setInterval(uProg,300);
+/* called whenever playback starts or stops */
+let uWas=false;
+function unitPlayHook(){
+  const p=uPlaying();if(p!==uWas){uWas=p;if(U.id)renderUact()}
+  if(U.pt&&mode==='idle'){U.pt.classList.remove('on');U.pt=null}
+}
+
+/* ---------- 各段重點整理 ---------- */
+function setPip(on){$('#viewPractice').classList.toggle('pip',on);$('#viewPractice').hidden=curView!=='practice'&&!on;$('#pipx').hidden=!on}
+function playNote(L,btn){
+  if(U.pt===btn&&mode!=='idle'){stopAll();return}
+  if(U.pt)U.pt.classList.remove('on');U.pt=null;
+  setPip(true);playRange(L);U.pt=btn;btn.classList.add('on');
+  if(narrow()&&btn.closest('li'))btn.closest('li').scrollIntoView({block:'start'});
+}
+function noteItems(){const M=meta.units;return uAll().map((u,i)=>({u,n:i+1,s:u.s,e:u.e})).concat(arr(M.skips).map(k=>({k,s:k.s,e:k.e}))).sort((a,b)=>a.s-b.s)}
+function renderNotes(){
+  const box=$('#viewNotes');box.textContent='';const list=uAll();
+  if(!list.length){showView('units');return}
+  const np=list.reduce((a,u)=>a+u.pts.length,0),ev=cfg.nev!==false;U.nsel=Math.min(U.nsel,list.length-1);
+  const btn=(p)=>{const L=ptSents(p);if(!L.length)return h('span',{class:'nat none'},'—');const b=h('button',{class:'nat','aria-label':'播放 '+clock(segs[L[0]].s),onclick:()=>playNote(L,b)},clock(segs[L[0]].s));return b};
+  box.append(h('div',{class:'ubtop'},h('div',{class:'ubt'},h('button',{class:'ulink',onclick:()=>showView('units')},'回到重點清單'),h('h2',{class:'uh1'},'各段重點整理'),
+      h('p',{class:'note',style:'margin:2px 0 0'},(meta.title?meta.title+'，':'')+list.length+' 段，'+np+' 條重點。按時間可以播放那一句。')),
+    h('div',{class:'recrow'},h('button',{class:'btn small','aria-pressed':String(ev),onclick:()=>{cfg.nev=!ev;saveCfg();renderNotes()}},ev?'隱藏英文原句':'顯示英文原句'),
+      h('button',{class:'btn small',onclick:copyNotes},'複製全部'),h('button',{class:'btn small',onclick:printNotes},'匯出 PDF'))));
+  const main=h('div',{class:'nmain'});
+  for(const it of noteItems()){
+    if(it.k){main.appendChild(h('div',{class:'nskip note'},clock(it.s)+'–'+clock(it.e)+'　'+it.k.label+'，已略過　',(()=>{const L=[];segs.forEach((g,i)=>{if(inR(g,it.s,it.e))L.push(i)});if(!L.length)return null;const b=h('button',{class:'ulink',onclick:()=>playNote(L,b)},'播放');return b})()));continue}
+    const u=it.u;
+    main.appendChild(h('section',{class:'card nseg'+(it.n-1===U.nsel?' on':''),id:'nseg'+it.n},
+      h('div',{class:'ubtop'},h('div',{class:'ubt'},h('p',{class:'note',style:'margin:0'},clock(u.s)+'–'+clock(u.e)+'，'+durZh(uLen(u))),h('h3',null,it.n+'. '+u.title)),h('button',{class:'btn small ugo',onclick:()=>openUnit(u.id)},'學習這段')),
+      u.main?h('p',{class:'umain'},u.main):null,
+      h('ul',{class:'npts'},u.pts.map(p=>{const L=ptSents(p);return h('li',null,btn(p),h('div',null,h('div',null,p.zh),
+        !L.length?h('p',{class:'nsrc'},'找不到出處，請自行確認。'):ev?h('p',{class:'nsrc'},L.map(i=>segs[i].t).join(' ')+' ',h('small',null,'第 '+lineNo(L)+' 句')):null))})),
+      u.pattern||u.words.length?h('div',{class:'nfoot'},u.pattern?[h('b',null,'句型'),h('span',null,u.pattern)]:null,u.words.length?[h('b',null,'用語'),h('span',null,u.words.map(w=>w.en+(w.zh?' '+w.zh:'')).join('、'))]:null):null));
+  }
+  main.appendChild(h('p',{class:'note',style:'margin:0'},'重點由 Claude 依字幕歸納，沒有分析畫面內容。英文原句直接取自字幕，可以自己核對。'));
+  box.appendChild(h('div',{class:'ngrid'},h('nav',{class:'card ntoc','aria-label':'各段目錄'},list.map((u,i)=>h('button',{onclick:()=>{const el=$('#nseg'+(i+1));if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}},h('span',{class:'mono'},clock(u.s)),h('span',null,(i+1)+'. '+u.title)))),main));
+  const mv=d=>()=>{stopAll();U.nsel=(U.nsel+d+list.length)%list.length;renderNotes();scrollTo(0,0)};
+  box.appendChild(h('div',{class:'ubottom nnav'},h('button',{class:'btn',onclick:mv(-1)},'上一段'),h('span',{class:'note'},'第 '+(U.nsel+1)+' / '+list.length+' 段'),h('button',{class:'btn',onclick:mv(1)},'下一段')));
+}
+function notesText(){
+  const out=['# '+(meta.title||'影片')+' 重點整理','https://youtu.be/'+vid,''];
+  if(meta.units.gist)out.push('全片大意：'+meta.units.gist,'');
+  uAll().forEach((u,i)=>{
+    out.push('## '+(i+1)+'. '+u.title+'（'+clock(u.s)+'–'+clock(u.e)+'，'+durZh(uLen(u))+'）');
+    if(u.main)out.push('**'+u.main+'**');
+    for(const p of u.pts){const L=ptSents(p);out.push('- '+(L.length?'['+clock(segs[L[0]].s)+'] ':'')+p.zh+(L.length?'':'（找不到出處）'));if(L.length&&cfg.nev!==false)out.push('  '+L.map(k=>segs[k].t).join(' '))}
+    if(u.pattern)out.push('句型：'+u.pattern);
+    if(u.words.length)out.push('用語：'+u.words.map(w=>w.en+(w.zh?' '+w.zh:'')).join('、'));
+    out.push('');
+  });
+  return out.join('\n');
+}
+function copyNotes(){const t=notesText(),bad=()=>{downloadText(fileBase()+' 重點整理.md',t);toast('無法自動複製，已改為下載檔案。')};try{navigator.clipboard.writeText(t).then(()=>toast('已複製重點整理。'),bad)}catch(e){bad()}}
+function notesHtml(){
+  const x=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>'+x(fileBase()+' 重點整理')+'</title><style>body{font:12pt/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#111;max-width:720px;margin:24px auto;padding:0 16px}h1{font-size:18pt;line-height:1.3;margin:0}h2{font-size:14pt;margin:20px 0 2px;break-after:avoid}.m{color:#1F4FA8;font-weight:700;margin:2px 0 6px}ul{padding:0;list-style:none;margin:0}li{display:grid;grid-template-columns:52px 1fr;gap:0 8px;margin:0 0 6px;break-inside:avoid}.e{font-family:Georgia,serif;color:#444}.t,.f{color:#444;font-size:11pt}.f{margin:4px 0 0}@media print{body{margin:0;padding:0}}</style></head><body>'+
+    '<h1>'+x(meta.title||'影片')+'</h1><p class="t">https://youtu.be/'+x(vid)+'</p>'+(meta.units.gist?'<p><b>全片大意：</b>'+x(meta.units.gist)+'</p>':'')+
+    uAll().map((u,i)=>'<h2>'+(i+1)+'. '+x(u.title)+' <span class="t">'+clock(u.s)+'–'+clock(u.e)+'</span></h2>'+(u.main?'<p class="m">'+x(u.main)+'</p>':'')+'<ul>'+u.pts.map(p=>{const L=ptSents(p);return '<li><span class="t">'+(L.length?clock(segs[L[0]].s):'—')+'</span><div>'+x(p.zh)+(L.length?(cfg.nev!==false?'<div class="e">'+x(L.map(k=>segs[k].t).join(' '))+'</div>':''):'（找不到出處）')+'</div></li>'}).join('')+'</ul>'+
+      (u.pattern?'<p class="f"><b>句型</b> '+x(u.pattern)+'</p>':'')+(u.words.length?'<p class="f"><b>用語</b> '+x(u.words.map(w=>w.en+(w.zh?' '+w.zh:'')).join('、'))+'</p>':'')).join('')+
+    '<script>setTimeout(function(){window.print()},400)<\/script></body></html>';
+}
+function printNotes(){
+  stopAll();const w=window.open('','_blank');
+  if(!w){toast('瀏覽器擋住了新視窗。請允許彈出視窗後再試一次。',6000);return}
+  w.document.write(notesHtml());w.document.close();
+}
 
 /* ---------- vocab view ---------- */
 let vsel=null, vsortMode='new', reviewQ=null;
@@ -2974,6 +3442,7 @@ function mutateSentence(v,sid,fn){
   if(g){fn(g);store.set('sl:v:'+v,d);setStarCount(v,d.segs.filter(x=>x.star).length)}
 }
 function goToSentence(v,sid){
+  leaveUnit();
   showView('practice'); $('#url').value='https://youtu.be/'+v;
   if(vid!==v)loadVideo(v,{sid});
   else{const i=segs.findIndex(x=>x.id===sid);if(i>=0){select(i);markList(true)}}
@@ -3051,13 +3520,19 @@ function exportSentCSV(){
   const a=h('a',{href:URL.createObjectURL(blob),download:'shadow-loop-sentences.csv'});document.body.appendChild(a);a.click();a.remove();
   toast('已匯出 '+items.length+' 句');
 }
+let curView='practice';
 function showView(v){
-  $('#viewPractice').hidden=v!=='practice'; $('#viewVocab').hidden=v!=='vocab'; $('#viewSent').hidden=v!=='sent';
+  const wasPip=$('#viewPractice').classList.contains('pip');
+  curView=v; if(wasPip&&v==='practice')stopAll(); setPip(false);
+  $('#viewUnits').hidden=v!=='units'; $('#viewNotes').hidden=v!=='notes'; $('#ucount').textContent=uAll().length;
+  $('#tabUnits').classList.toggle('on',v==='units'||v==='notes'); document.body.classList.toggle('uv',v==='units'||v==='notes');
+  $('#viewVocab').hidden=v!=='vocab'; $('#viewSent').hidden=v!=='sent';
   $('#tabPractice').classList.toggle('on',v==='practice'); $('#tabVocab').classList.toggle('on',v==='vocab'); $('#tabSent').classList.toggle('on',v==='sent');
   if(v!=='practice')stopAll();
   renderMbar();
   if(v==='vocab')renderVocab(); else reviewQ=null;
   if(v==='sent')renderSent(); else sreview=null;
+  if(v==='units')renderUnits(); if(v==='notes')renderNotes(); if(v==='practice'){renderUnitUI();markList(true)}
 }
 
 /* ---------- backup / restore ---------- */
@@ -3073,7 +3548,7 @@ function restore(text){
   let d; try{d=JSON.parse(text)}catch(x){toast('這不是 Shadow Loop 的備份檔。');return}
   if(!d||d.app!=='shadow-loop'){toast('這不是 Shadow Loop 的備份檔。');return}
   let nv=0,nw=0;
-  const score=x=>arr(x.segs).reduce((n,g)=>n+(g.done||0)+(g.an?2:0)+(g.zh?1:0)+(g.star?3:0)+(g.ts?1:0),0)+arr(x.segs).length/1000;
+  const score=x=>arr(x.segs).reduce((n,g)=>n+(g.done||0)+(g.an?2:0)+(g.zh?1:0)+(g.star?3:0)+(g.ts?1:0),0)+(x.meta&&x.meta.units?5:0)+arr(x.segs).length/1000;
   for(const [id,val] of Object.entries(d.videos||{})){
     if(!/^[\w-]{11}$/.test(id)||!val)continue;
     const mine=loadData(id), theirs=Array.isArray(val)?{segs:val,meta:{}}:val;
@@ -3102,6 +3577,8 @@ $('#urlform').addEventListener('submit',e=>{
   showView('practice'); loadVideo(id);
 });
 $('#tabPractice').onclick=()=>showView('practice');
+$('#tabUnits').onclick=()=>showView('units');
+$('#pipx').onclick=()=>{stopAll();setPip(false)};
 $('#tabSent').onclick=()=>showView('sent');
 $('#tabVocab').onclick=()=>showView('vocab');
 $('#bplay').onclick=togglePlay;
@@ -3202,7 +3679,7 @@ $('#ssearch').addEventListener('input',renderSent);
 $('#ssort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ssort=b.dataset.s;$('#ssort').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderSent()});
 $('#bsreview').onclick=startSentReview;
 function shareCode(){return 'SHADOWLOOP1:'+JSON.stringify({type:'shadowloop-transcript',v:vid,title:meta.title||'',len:meta.len||0,mode:'sl',timing:meta.timing||'',
-  segs:segs.map(g=>{const o={s:g.s,e:g.e,t:g.t};if(hasTs(g))o.ts=g.ts;if(g.tx)o.tx=1;if(g.zh)o.zh=g.zh;return o})})}
+  segs:segs.map(g=>{const o={s:g.s,e:g.e,t:g.t};if(hasTs(g))o.ts=g.ts;if(g.tx)o.tx=1;if(g.zh)o.zh=g.zh;return o}),units:meta.units||undefined})}
 $('#bshare').onclick=()=>{if(!segs.length){toast('這支影片還沒有句子。');return}downloadText(fileBase()+'.shadowloop.txt',shareCode());toast('已下載字幕檔，傳到手機後用「上傳字幕檔」開啟。',5000)};
 $('#bsharecopy').onclick=()=>{if(!segs.length){toast('這支影片還沒有句子。');return}const t=shareCode();
   try{navigator.clipboard.writeText(t).then(()=>toast('已複製（'+Math.round(t.length/1000)+'K 字元）。貼到手機的字幕框，按「套用字幕」。',6000),()=>{$('#imptext').value=t;toast('無法自動複製，已放到下方文字框，請全選後複製。')})}catch(e){$('#imptext').value=t}};
@@ -3248,8 +3725,9 @@ $('#aebox').addEventListener('toggle',renderAE);
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(splitMode){exitSplit();return}if(!$('#sheet').hidden){closeSheet();return}if(!$('#helper').hidden){closeHelper();return}if(!$('#exporter').hidden){closeExporter();return}}
   const t=e.target; if(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable||e.metaKey||e.ctrlKey||e.altKey)return;
-  if(!vid||$('#viewPractice').hidden||!$('#sheet').hidden||!$('#helper').hidden||!$('#exporter').hidden)return;
+  if(!vid||curView!=='practice'||!$('#sheet').hidden||!$('#helper').hidden||!$('#exporter').hidden)return;
   const k=e.key.toLowerCase();
+  if(U.id&&U.step!==3){if(e.key===' '&&t.tagName!=='BUTTON'&&U.step!==5){e.preventDefault();playUnit(U.pos)}else if(k==='c')openHelper(helper.task);return}
   if(e.key===' '){e.preventDefault();togglePlay()}
   else if(e.key==='ArrowRight'){e.preventDefault();go(1)}
   else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}
@@ -3273,7 +3751,7 @@ document.addEventListener('keydown',e=>{
 renderSettings(); renderModeUI(); renderRecent(); saveVocab(); renderZh();
 $('#scount').textContent=Object.values(starIndex()).reduce((a,b)=>a+b,0);
 $('#bmlink').href='javascript:'+encodeURIComponent(bookmarkletCode());
-window.__SL={AE,aeApply,aeRefine,aeSeries,aeLevels,aeSnapPair,wsim,lexB,isEnd,capsAware,syl,calibrateRate,segmentDP,ctxMeaning,ctxPos,enrichVocab,autoNotes,buildTxt,buildSrt,buildCsv,expRows,resegment,parseTimed,fragsToTokens,json3ToTokens,alignToRef,groupTokens,makeSentences,buildFromPayload,segsToTokens,tokenTimes,diffWords,parseId,parseJSON,bookmarkletCode,analyzeLocal,lemmaCandidates,translateBatch,lookupDict,
+window.__SL={U,checkUnits,unitTask,importTask,notesText,notesHtml,meta:()=>meta,openUnit,setUStep,openHelper,buildTask,AE,aeApply,aeRefine,aeSeries,aeLevels,aeSnapPair,wsim,lexB,isEnd,capsAware,syl,calibrateRate,segmentDP,ctxMeaning,ctxPos,enrichVocab,autoNotes,buildTxt,buildSrt,buildCsv,expRows,resegment,parseTimed,fragsToTokens,json3ToTokens,alignToRef,groupTokens,makeSentences,buildFromPayload,segsToTokens,tokenTimes,diffWords,parseId,parseJSON,bookmarkletCode,analyzeLocal,lemmaCandidates,translateBatch,lookupDict,
   _state:()=>({mode,win,cur,segs,repsDone,cfg,splitMode,dictChecked}),_api:{playChunk,sentenceChunks,renderMbar,shareCode,shiftVideo,shiftHl,openExporter,practice,togglePlay,setMode,enterSplit,doSplit,adjust,toggleStar,checkDict,receivePayload,showView,select,stopAll}};
 })();
 
