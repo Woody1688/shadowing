@@ -447,6 +447,12 @@ body.uv .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
   .nnav{display:flex}
   #viewPractice.pip .player{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
+.usrc{display:flex;flex-direction:column;gap:6px;background:var(--bg);border-radius:10px;padding:12px 14px}
+.usrc .tune,.ucard+.card .tune{margin:0}
+#chtext{width:100%;box-sizing:border-box;font:400 16px/1.5 var(--f-mono);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit}
+.wkrow{display:flex;flex-wrap:wrap;gap:8px}.wkrow input{flex:1 1 260px;min-width:0;min-height:42px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit}
+.segnote.auto{flex-direction:row;flex-wrap:nowrap;align-items:center}.segnote.auto>.btn{flex:none;width:auto}.segnote.auto .aub>*{flex:none}.aub{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px}.aub .prog{height:6px}.aub .prog span{background:var(--accent)}
+.ulinks{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0}.ulinks .ulink{min-height:36px}
 </style>
 </head>
 <body>
@@ -478,7 +484,7 @@ body.uv .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
           <li>在上方貼上 YouTube 網址，按「載入」。</li>
           <li>匯入字幕：在 YouTube 影片頁按「Shadow Loop 字幕」書籤（設定方式在右側「字幕來源」）。書籤會抓字幕檔裡的逐字時間，句子切點和逐字亮起最準。</li>
           <li>選練習方式：聽後跟說、同步跟讀、延遲跟讀或聽寫。點任一句子就開始。</li>
-          <li>影片很長時，到「重點」請 Claude 切成長短不同的學習重點，挑想學的部分練。</li>
+          <li>影片很長時，到「重點」讓 AI 整理成學習重點，挑想學的部分練。</li>
           <li>好句子按「☆ 收藏」，會集中到「句子本」複習。</li>
           <li>在手機上：可以在手機瀏覽器使用書籤，或在電腦匯入字幕後，用「傳到其他裝置」把字幕檔送到手機（見「字幕來源」）。</li>
         </ol>
@@ -1332,6 +1338,7 @@ function receivePayload(d){
   showView('practice'); $('#url').value='https://youtu.be/'+d.v;
   if(vid!==d.v)loadVideo(d.v);
   if(d.title&&!meta.title){meta.title=String(d.title).slice(0,200);$('#vtitle').textContent=meta.title;save()}
+  setChapters(d);
   const b=buildFromPayload(d);
   if(!b){$('#imp').open=true;$('#impstatus').textContent='收到的字幕是空的。請確認影片有英文字幕，或改用手動貼上。';return}
   if(segs.length){pendingBuilt=b;renderPending();return}
@@ -1419,6 +1426,14 @@ for(let k=0;k<25;k++){await sleep(300);S=segs();if(S.length)break;X=text();if(TS
 if(S.length){payload={type:'shadowloop-transcript',v,title,len,mode:'segs',segs:S};D.unshift('取得字幕檔失敗，改用轉錄稿（段落時間）')}
 else if(TS.test(X)){payload={type:'shadowloop-transcript',v,title,len,text:X};D.unshift('取得字幕檔失敗，改用轉錄稿文字（只到秒）')}}
 if(!payload){alert('找不到這支影片的英文字幕或轉錄稿。\\n'+D.join('\\n'));return}
+let ch=[],chAuto=false;
+try{const y=[window.ytInitialData,(document.querySelector('ytd-app')||{}).data&&document.querySelector('ytd-app').data.response].find(y=>y&&y.currentVideoEndpoint&&y.currentVideoEndpoint.watchEndpoint&&y.currentVideoEndpoint.watchEndpoint.videoId===v);
+const mm=y&&y.playerOverlays.playerOverlayRenderer.decoratedPlayerBarRenderer.decoratedPlayerBarRenderer.playerBar.multiMarkersPlayerBarRenderer.markersMap;
+const f=(mm||[]).filter(m=>m&&m.value&&m.value.chapters),k=f.find(m=>m.key==='DESCRIPTION_CHAPTERS')||f[0];
+if(k){chAuto=k.key==='AUTO_CHAPTERS';ch=k.value.chapters.map(c=>c.chapterRenderer).filter(Boolean).map(c=>[(+c.timeRangeStartMillis||0)/1000,(c.title&&(c.title.simpleText||(c.title.runs||[]).map(r=>r.text).join('')))||''])}}catch(e){}
+if(!ch.length)try{for(const el of document.querySelectorAll('ytd-macro-markers-list-item-renderer')){const a=el.querySelector('#time'),b=el.querySelector('h4');if(!a||!b)continue;const s=a.textContent.trim().split(':').reduce((x,y)=>x*60+ +y,0);if(!isFinite(s)||(!ch.length&&s!==0))continue;if(ch.length&&s<=ch[ch.length-1][0])break;ch.push([s,b.textContent.trim()])}}catch(e){}
+payload.bv=65;payload.ch=ch;payload.chAuto=chAuto;payload.desc=String(pr&&pr.videoDetails.shortDescription||'').slice(0,20000);
+D.push('章節：'+(ch.length||'看說明欄'));
 payload.diag=D.join('；');
 const kind=payload.mode==='json3'?(payload.asr?'逐字時間':'段落時間'):payload.mode==='segs'?'段落時間':'秒級時間';
 const send=()=>{const w=window.open(TOOL+'#practice','shadowloop');if(!w)return false;let n=0;const iv=setInterval(()=>{try{w.postMessage(payload,'*')}catch(e){}if(++n>80)clearInterval(iv)},250);addEventListener('message',e=>{if(e.data==='shadowloop-got')clearInterval(iv)});return true};
@@ -2979,6 +2994,8 @@ function renderHelper(){
   if(helper.task==='unit'&&segs.length&&meta.punct===false)box.appendChild(h('div',{class:'segnote'},h('span',null,'這份字幕沒有標點，句子是推測的。建議先做「補標點斷句」，重點的切點和原句會準很多。')));
   if(t.err){box.appendChild(h('p',{class:'err'},t.err));return}
   box.appendChild(h('p',{style:'margin:0'},t.desc));
+  const am=h('span',{class:'note',role:'status'},cfg.worker?'不用複製貼上。品質可能比 Claude 差一些。':''),ab=h('button',{class:'btn small',onclick:()=>runHelper(ab,am)},cfg.worker?'用 Cloudflare 自動完成':'設定 Cloudflare 自動完成');
+  box.appendChild(h('div',{class:'recrow'},ab,am));
   const pv=h('textarea',{readonly:true,'aria-label':'提示詞內容'}); pv.value=helper.prompt;
   const pvWrap=h('details',null,h('summary',{class:'note',style:'cursor:pointer'},'查看提示詞（'+helper.prompt.length.toLocaleString()+' 字元）'),pv);
   const copyMsg=h('span',{class:'note'});
@@ -3011,7 +3028,7 @@ function renderHelper(){
 const isInt=x=>typeof x==='number'&&isFinite(x)&&Math.floor(x)===x;
 const toInt=x=>{const n=typeof x==='string'?Number(x.replace(/[^\d.-]/g,'')||NaN):x;return isInt(n)?n:null};
 /* data: Claude's JSON. S: all sentences. lo..hi: the sentence numbers (1-based) that were sent. */
-function checkUnits(data,S,lo,hi){
+function checkUnits(data,S,lo,hi,none){
   const warns=[], str=(x,n)=>typeof x==='string'?x.replace(/\s+/g,' ').trim().slice(0,n):'';
   const rng=o=>{let a=toInt(o&&o.from),b=toInt(o&&o.to);if(a==null||b==null||a>b||b<lo||a>hi)return null;return [Math.max(a,lo),Math.min(b,hi)]};
   let bad=0,cut=0;
@@ -3020,7 +3037,7 @@ function checkUnits(data,S,lo,hi){
   raw.sort((x,y)=>x.a-y.a||y.b-x.b);
   const units=[];
   for(const x of raw){const p=units[units.length-1];if(p&&x.a<=p.b){cut++;x.a=p.b+1}if(x.a<=x.b)units.push(x)}
-  if(!units.length)throw new Error('這份回覆裡沒有可以用的學習重點。請確認貼上的是整個 code block。');
+  if(!units.length&&!none)throw new Error('這份回覆裡沒有可以用的學習重點。請確認貼上的是整個 code block。');
   /* who owns each sentence: a unit, a skipped part, or nobody */
   const own=new Array(hi-lo+1).fill(null);
   for(const x of units)for(let i=x.a;i<=x.b;i++)own[i-lo]=x;
@@ -3059,7 +3076,7 @@ function checkUnits(data,S,lo,hi){
     }
     const words=(Array.isArray(u.words)?u.words:[]).map(w=>typeof w==='string'?{en:str(w,60),zh:''}:{en:str(w&&w.en,60),zh:str(w&&w.zh,60)}).filter(w=>w.en).slice(0,8);
     const [s,e]=T(x.a,x.b);
-    return {s,e,title:str(u.title,80),main:str(u.main,200),learn:str(u.learn,160),pattern:str(u.pattern,200),words,pts};
+    return {s,e,title:str(u.title,80),ch:str(u.ch,160),main:str(u.main,200),learn:str(u.learn,160),pattern:str(u.pattern,200),words,pts};
   });
   const outK=skips.map(k=>{const [s,e]=T(k.a,k.b);return {s,e,label:k.o.label}});
   if(bad)warns.push(bad+' 個重點的句號不存在，已略過');
@@ -3073,10 +3090,10 @@ function checkUnits(data,S,lo,hi){
 function cleanUnits(x){
   if(!x||typeof x!=='object'||!Array.isArray(x.units))return null;
   const st=v=>typeof v==='string'?v.slice(0,400):'',ok=o=>o&&isFinite(+o.s)&&isFinite(+o.e)&&+o.e>+o.s;
-  const units=x.units.filter(ok).map(u=>({id:uid(),s:+u.s,e:+u.e,title:st(u.title)||'學習重點',main:st(u.main),learn:st(u.learn),pattern:st(u.pattern),doneAt:+u.doneAt||0,step:+u.step||0,
+  const units=x.units.filter(ok).map(u=>({id:uid(),s:+u.s,e:+u.e,title:st(u.title)||'學習重點',ch:st(u.ch),main:st(u.main),learn:st(u.learn),pattern:st(u.pattern),doneAt:+u.doneAt||0,step:+u.step||0,
     words:arr(u.words).filter(w=>w&&w.en).map(w=>({en:st(w.en),zh:st(w.zh)})),
     pts:arr(u.pts).filter(p=>p&&p.zh).map(p=>({zh:st(p.zh),at:arr(p.at).filter(r=>Array.isArray(r)&&isFinite(+r[0])&&isFinite(+r[1])).map(r=>[+r[0],+r[1]])}))}));
-  return units.length?{v:1,gist:st(x.gist),units,skips:arr(x.skips).filter(ok).map(k=>({s:+k.s,e:+k.e,label:st(k.label)||'略過'})),until:+x.until||0,pick:[],warns:[]}:null;
+  return units.length?{v:1,gist:st(x.gist),units,skips:arr(x.skips).filter(ok).map(k=>({s:+k.s,e:+k.e,label:st(k.label)||'略過'})),until:+x.until||0,by:x.by==='cf'||x.by==='ch'?x.by:'claude',pick:[],warns:[]}:null;
 }
 function durZh(t){t=Math.max(0,Math.round(t));const m=Math.floor(t/60),s=t%60;return m?m+' 分 '+pad(s)+' 秒':s+' 秒'}
 const uLen=u=>u.e-u.s;
@@ -3091,66 +3108,316 @@ function ptSents(p){
   return out.sort((a,b)=>a-b);
 }
 const lineNo=L=>L.length>1&&L[L.length-1]-L[0]===L.length-1?(L[0]+1)+'–'+(L[L.length-1]+1):L.map(i=>i+1).join('、');
-const U_WORDS=7000;   /* words per batch */
-function unitTask(opts){
-  if(!segs.length)return {err:'目前沒有字幕。先載入影片並匯入字幕。'};
-  const old=meta.units, cont=old&&old.until&&!opts.restart;
-  let lo=1;if(cont){const k=segs.findIndex(g=>g.s>=old.until-0.05);if(k>0)lo=k+1}
-  let hi=lo-1,w=0;while(hi<segs.length&&(w<U_WORDS||hi<lo)){w+=toks(segs[hi].t).length;hi++}
-  if(segs.length-hi<15)hi=segs.length;
-  const part=lo>1||hi<segs.length;
-  const body=[];for(let i=lo;i<=hi;i++)body.push('['+i+'] '+clock(segs[i-1].s)+' '+segs[i-1].t);
-  return {desc:(cont?'從 '+clock(segs[lo-1].s)+' 接續上次的進度：':'')+'請 Claude 讀完'+(part?'第 '+lo+'–'+hi+' 句':'整篇逐字稿（'+segs.length+' 句）')+'，依內容切出長短不同的學習重點，並附上中文摘要。'+(hi<segs.length?'影片很長，會分批做；匯入後再執行一次就會接著做。':''),
-    ctx:{lo,hi,total:segs.length,v:vid,cont},
-    prompt:P_HEAD+`下面是一支 YouTube 影片的英文逐字稿${part?'（全部 '+segs.length+' 句中的第 '+lo+'–'+hi+' 句）':''}，每行格式是「[句號] 時間 句子」。
-我是在台灣準備 TOEIC、程度初中級的成人。請先讀完全部內容，再把影片切成幾個「學習重點」，讓我挑選想學的部分。
+/* ---------- where to cut: YouTube chapters, sponsor parts, or let the AI decide ---------- */
+/* PLAN-CORE-START */
+/* "0:00 Intro" style lists (video description, comments, pasted text) → [[sec,title]] */
+function parseTable(text,len,min){
+  const out=[];
+  for(const line of String(text||'').split(/\r?\n/)){
+    const m=line.match(/(?:^|[^\d:])((?:\d{1,2}:)?\d{1,2}:[0-5]\d)(?!\d|:\d)/);if(!m)continue;
+    const p=m[1].split(':').map(Number),s=p.length>2?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1];
+    if(len&&s>=len)continue;
+    const t=line.replace(/(?:\d{1,2}:)?\d{1,2}:[0-5]\d/g,' ').replace(/^[\s\-–—|:：•·*>~()[\]【】.,]+|[\s\-–—|:：•·*~()[\]【】]+$/g,'').replace(/\s+/g,' ').slice(0,120);
+    if(out.length&&s<=out[out.length-1][0])continue;
+    out.push([s,t]);
+  }
+  return out.length>=(min||3)?out:[];
+}
+/* S: sentences. ch: [[sec,title]] and sb: [[s,e,label]], both in sentence time.
+   parts: what to study (1-based sentence numbers); skips: known sponsor / intro / outro parts */
+const LONG=360, SHORT=20;
+function planParts(S,ch,sb){
+  const n=S.length;if(!n)return {parts:[],skips:[],ch:false};
+  const starts=[];
+  for(const [t,title] of ch||[]){let k=0,d=Infinity;S.forEach((g,i)=>{const x=Math.abs(g.s-t);if(x<d){d=x;k=i}});
+    if(t>S[n-1].e)continue;const p=starts[starts.length-1];if(p&&p.i>=k){p.title=p.title&&title?p.title+' / '+title:p.title||title;continue}starts.push({i:starts.length?k:0,title})}
+  const hasCh=starts.length>1, own=[];let c=0;
+  for(let i=0;i<n;i++){
+    while(hasCh&&c+1<starts.length&&starts[c+1].i<=i)c++;
+    const g=S[i],len=Math.max(0.1,g.e-g.s),z=(sb||[]).find(([a,b])=>Math.min(b,g.e)-Math.max(a,g.s)>=0.6*len);
+    own.push(z?'x'+z[2]:'c'+c);
+  }
+  const runs=[];own.forEach((o,i)=>{const p=runs[runs.length-1];if(p&&p.o===o)p.b=i+1;else runs.push({o,a:i+1,b:i+1})});
+  const dur=r=>S[r.b-1].e-S[r.a-1].s,isP=r=>r&&r.o[0]==='c';
+  for(let k=0;k<runs.length;k++){const r=runs[k];if(!isP(r)||dur(r)>=SHORT||runs.length<2)continue;
+    const nx=runs[k+1],pv=runs[k-1];
+    if(k===0&&isP(nx)&&hasCh&&/\b(intro\w*|opening|welcome|hello|teaser|preview|hook)\b|開場|前言/i.test((starts[+r.o.slice(1)]||{}).title||'')){r.o='x開場';continue}
+    if(isP(nx)){nx.a=r.a;nx.pre=(r.pre||[]).concat(r.o);runs.splice(k,1);k--}
+    else if(isP(pv)){pv.b=r.b;pv.post=(pv.post||[]).concat(r.o);runs.splice(k,1);k--}
+    else r.o='x'+(k?'片段太短':'開場')}
+  const ttl=o=>hasCh?(starts[+o.slice(1)]||{}).title||'':'',seen=new Set(),kept=new Set(runs.map(r=>r.o));
+  const parts=runs.filter(isP).map(r=>{const t=[...(r.pre||[]),r.o,...(r.post||[])].filter(o=>o===r.o||!kept.has(o)).map(ttl).filter(Boolean).join(' / '),again=hasCh&&seen.has(r.o);seen.add(r.o);
+    return {a:r.a,b:r.b,title:t+(again&&t?'（續）':''),free:!hasCh,long:dur(r)>LONG}});
+  return {parts,skips:runs.filter(r=>!isP(r)).map(r=>({a:r.a,b:r.b,label:r.o.slice(1)})),ch:hasCh};
+}
+/* the next piece of work from sentence cur on: whole parts up to `limit` words, or a slice of one long part */
+function takeBatch(P,S,cur,limit){
+  const wc=i=>S[i-1].t.split(/\s+/).length,left=P.parts.filter(p=>p.b>=cur).map(p=>{const a=Math.max(p.a,cur);return {...p,a,long:S[p.b-1].e-S[a-1].s>LONG}});
+  if(!left.length)return null;
+  const got=[];let w=0,partial=false,k=0;
+  for(;k<left.length;k++){const p=left[k];let q=0;for(let i=p.a;i<=p.b;i++)q+=wc(i);
+    if(got.length&&w+q>limit)break;
+    if(!got.length&&q>limit*1.25){let x=0,i=p.a;while(i<=p.b&&x<limit){x+=wc(i);i++}if(p.b-i+1>=15){got.push({...p,b:i-1,long:true,cutoff:true});partial=true;k++;break}}
+    got.push(p);w+=q;if(w>=limit){k++;break}}
+  const last=got[got.length-1],hi=partial?last.b:k<left.length?left[k].a-1:S.length;
+  return {lo:cur,hi,parts:got,partial,ch:P.ch,skips:P.skips.filter(z=>z.b>=cur&&z.a<=hi)};
+}
+/* make the AI's answer respect the parts: a chapter stays one point; a long one may be divided inside; nothing crosses a border */
+function fitParts(data,b){
+  const num=x=>{const v=typeof x==='string'?Number(x.replace(/[^\d]/g,'')||NaN):x;return typeof v==='number'&&isFinite(v)?Math.round(v):null};
+  const ov=(a1,b1,a2,b2)=>Math.min(b1,b2)-Math.max(a1,a2)+1, list=x=>Array.isArray(x)?x:[];
+  const units=[],skip=b.skips.map(z=>({from:z.a,to:z.b,label:z.label})),missing=[],by=b.parts.map(()=>[]);let next=null;
+  for(const u of list(data&&data.units)){const f=num(u&&u.from),t=num(u&&u.to);if(f==null||t==null||f>t||!u.title)continue;
+    let k=-1,m=0;b.parts.forEach((p,i)=>{const o=ov(f,t,p.a,p.b);if(o>m){m=o;k=i}});if(k<0)continue;
+    by[k].push({...u,from:Math.max(f,b.parts[k].a),to:Math.min(t,b.parts[k].b)})}
+  const sk=list(data&&data.skip).map(z=>({from:num(z&&z.from),to:num(z&&z.to),label:z&&z.label})).filter(z=>z.from!=null&&z.to!=null&&z.from<=z.to);
+  const nx=num(data&&data.next);
+  b.parts.forEach((p,k)=>{
+    const us=by[k].sort((x,y)=>x.from-y.from),size=p.b-p.a+1;
+    if(p.cutoff&&nx!=null&&nx>p.a&&nx<=p.b&&us.some(u=>u.from<nx))next=nx;
+    if(p.free){units.push(...us);for(const z of sk)if(ov(z.from,z.to,p.a,p.b)>0)skip.push({from:Math.max(z.from,p.a),to:Math.min(z.to,p.b),label:z.label});if(!us.length&&!sk.some(z=>ov(z.from,z.to,p.a,p.b)>0.6*size))missing.push(p);return}
+    if(!us.length){const z=sk.find(z=>ov(z.from,z.to,p.a,p.b)>=0.6*size);if(z)skip.push({from:p.a,to:p.b,label:z.label});else missing.push(p);return}
+    if(!p.long){const f=us[0];units.push({...f,from:p.a,to:p.b,ch:p.title,points:us.flatMap(u=>list(u.points)),words:us.flatMap(u=>list(u.words)).slice(0,6)});return}
+    const uq=us.filter((u,i)=>!i||u.from>us[i-1].from),end=next!=null?next-1:p.b,ok=uq.filter(u=>u.from<=end);
+    ok.forEach((u,i)=>units.push({...u,from:i?u.from:p.a,to:i+1<ok.length?ok[i+1].from-1:end,ch:p.title}));
+  });
+  return {data:{units,skip,next,gist:data&&data.gist},missing};
+}
+/* PLAN-CORE-END */
+const chapters=()=>arr(meta.ch).filter(x=>Array.isArray(x)&&isFinite(+x[0])).map(x=>[+x[0]-OFF(),String(x[1]||'')]);
+const SB_ZH={sponsor:'業配',selfpromo:'自我宣傳',interaction:'請人訂閱',intro:'開場動畫',outro:'結尾'};
+const sponsors=()=>arr(meta.sb).filter(x=>Array.isArray(x)).map(x=>[+x[0]-OFF(),+x[1]-OFF(),SB_ZH[x[2]]||'略過']);
+const unitPlan=()=>planParts(segs,chapters(),sponsors());
+/* crowd-sourced sponsor / intro / outro times. No key; a video nobody marked answers 404 */
+async function loadSponsors(){
+  if(!vid||Array.isArray(meta.sb))return;
+  const v=vid,ac=new AbortController(),t=setTimeout(()=>ac.abort(),6000);
+  try{
+    const r=await fetch('https://sponsor.ajay.app/api/skipSegments?videoID='+v+'&categories='+encodeURIComponent(JSON.stringify(Object.keys(SB_ZH))),{signal:ac.signal});
+    let d=[];if(r.ok)d=await r.json();else if(r.status!==404)return;
+    if(v!==vid)return;
+    meta.sb=arr(d).filter(x=>x&&Array.isArray(x.segment)&&SB_ZH[x.category]&&(!x.actionType||x.actionType==='skip')&&x.segment[1]-x.segment[0]>=3).map(x=>[r2(+x.segment[0]),r2(+x.segment[1]),x.category]);save();
+  }catch(e){}finally{clearTimeout(t)}
+}
+function setChapters(d){
+  if(typeof d.bv==='number')meta.bv=d.bv;
+  const len=+d.len||0;let ch=typeof d.desc==='string'?parseTable(d.desc.slice(0,20000),len,3):[],src='作者';
+  const yt=arr(d.ch).filter(x=>Array.isArray(x)&&isFinite(+x[0])).map(x=>[+x[0],String(x[1]||'').slice(0,120)]).sort((a,b)=>a[0]-b[0]);
+  if(yt.length>1&&(ch.length<2||yt.length>=ch.length)){ch=yt;src=d.chAuto?'YouTube 自動':'作者'}
+  if(ch.length>1){meta.ch=ch;meta.chSrc=src}
+  if(typeof d.bv==='number')save();
+}
+
+const U_WORDS=7000, AUTO_WORDS=3500;   /* words per batch: pasted to Claude / sent to the Worker */
+function unitBatch(cont,limit){
+  let lo=1;if(cont&&meta.units&&meta.units.until){const k=segs.findIndex(g=>g.s>=meta.units.until-0.05);if(k>0)lo=k+1}
+  return takeBatch(unitPlan(),segs,lo,limit);
+}
+function unitPrompt(b,cont){
+  const old=meta.units,n=segs.length,part=b.lo>1||b.hi<n,line=i=>'['+i+'] '+clock(segs[i-1].s)+' '+segs[i-1].t,body=[];
+  b.parts.forEach((p,k)=>{if(b.ch)body.push('=== 段落 '+(k+1)+'：'+(p.title||'（沒有標題）')+'（第 '+p.a+'–'+p.b+' 句，'+durZh(segs[p.b-1].e-segs[p.a-1].s)+(p.long?'，可再分':'')+'）');for(let i=p.a;i<=p.b;i++)body.push(line(i))});
+  const cutRules=b.ch?`1. 逐字稿已經依作者的章節分段，以「=== 段落」標示。每個段落就是一個重點，from 和 to 照該段標示的起訖句號填，不要合併段落。
+2. 只有標「可再分」的段落要依內容切成 2 個以上的重點：在自然的轉折處切，每個約 1–6 分鐘，合起來涵蓋整個段落。
+3. 整段都是開場寒暄、閒聊、業配、請人訂閱或結尾的段落，不要放進 units，改放進 skip。title 請依內容和作者標題用中文寫。`
+  :`1. 依內容切：一個重點講完才切，所以每段長度不同，不要平均分配。最短約 30 秒；超過約 6 分鐘時，在自然的轉折處切成兩個。
+2. 只用句號標示範圍，from 和 to 都包含在內。範圍不能重疊，每一句都要屬於某個重點或 skip。
+3. 開場寒暄、閒聊、業配、請人訂閱、結尾這類沒有學習價值的片段放進 skip。`;
+  const f=b.parts[0];
+  return `下面是一支 YouTube 影片的英文逐字稿${part?'（全部 '+n+' 句中的第 '+b.lo+'–'+b.hi+' 句）':''}，每行格式是「[句號] 時間 句子」。
+我是在台灣準備 TOEIC、程度初中級的成人。請先讀完全部內容，再把影片整理成「學習重點」，讓我挑選想學的部分。
 
 切法：
-1. 依內容切：一個重點講完才切，所以每段長度不同，不要平均分配。最短約 30 秒；超過約 6 分鐘時，在自然的轉折處切成兩個。
-2. 只用句號標示範圍，from 和 to 都包含在內。範圍不能重疊，每一句都要屬於某個重點或 skip。
-3. 開場寒暄、閒聊、業配、請人訂閱、結尾這類沒有學習價值的片段放進 skip。
+${cutRules}
 4. 每個重點寫 2–5 條 points。每一條都要是影片真的說過的內容，並在 lines 填入支持它的句號（1–3 個，必須在該重點的範圍內）。不要推論，也不要補充影片沒說的事。
 5. 中文一律用繁體中文（台灣用語），簡潔具體，寫出講者說了什麼，不要寫「講者談到…」這種空話。
-${part?'6. 這一批的最後一個主題如果還沒講完，不要輸出它，並在 next 填它開頭的句號；講完了就填 null。\n':''}
+${b.partial?'6. 這一批的最後一個主題如果還沒講完，不要輸出它，並在 next 填它開頭的句號；講完了就填 null。\n':''}${b.skips.length?'中間缺少的句號是業配等片段，已經移除，不用處理。\n':''}
 只輸出一個 JSON code block：
 {
- "video": "${vid}", "total": ${segs.length},
+ "video": "${vid}", "total": ${n},
  "gist": "全片大意，2–3 句${cont?'（涵蓋前面已分析的部分）':''}",
  "units": [{
-   "from": 1, "to": 36,
+   "from": ${f.a}, "to": ${b.ch&&!f.long?f.b:Math.min(f.b,f.a+35)},
    "title": "重點標題，15 字以內",
    "main": "一句話結論",
    "learn": "這段可以學的英文，例如「委婉提出要求：Ask for permission to…」",
    "pattern": "這段出現的一個實用句型（附中文意思）",
    "words": [{"en": "這段出現的用語", "zh": "意思"}],
-   "points": [{"zh": "一條具體的重點", "lines": [10]}]
+   "points": [{"zh": "一條具體的重點", "lines": [${Math.min(f.b,f.a+4)}]}]
  }],
- "skip": [{"from": 37, "to": 40, "label": "閒聊"}],
+ "skip": [{"from": 1, "to": 2, "label": "開場"}],
  "next": null
 }
-words 每段 2–4 個。
+words 每段 2–4 個。範例裡的句號只是示意，請填實際的句號。
 
 影片：${meta.title||''}
-${cont?'前面已分析的大意：'+(old.gist||'')+'\n前面的重點：'+uAll().filter(u=>u.s<old.until).map(u=>u.title).join('、')+'\n':''}---
-${body.join('\n')}`};
+${cont&&old?'前面已分析的大意：'+(old.gist||'')+'\n前面的重點：'+uAll().filter(u=>u.s<old.until).map(u=>u.title).join('、')+'\n':''}---
+${body.join('\n')}`;
+}
+function unitTask(opts){
+  if(!segs.length)return {err:'目前沒有字幕。先載入影片並匯入字幕。'};
+  const cont=!!(meta.units&&meta.units.until&&!opts.restart),b=unitBatch(cont,U_WORDS);
+  if(!b)return {err:'沒有需要分析的句子了。'};
+  const part=b.lo>1||b.hi<segs.length;
+  return {desc:(cont?'從 '+clock(segs[b.lo-1].s)+' 接續上次的進度：':'')+'請 Claude 讀完'+(part?'第 '+b.lo+'–'+b.hi+' 句':'整篇逐字稿（'+segs.length+' 句）')+(b.ch?'，依影片的章節整理每一段的中文重點。':'，依內容切出長短不同的學習重點，並附上中文摘要。')+(b.hi<segs.length?'影片很長，會分批做；匯入後再執行一次就會接著做。':''),
+    ctx:{lo:b.lo,hi:b.hi,total:segs.length,v:vid,cont,b},prompt:P_HEAD+unitPrompt(b,cont)};
+}
+/* turn one answer into learning points; parts the AI left out keep the author's title and are reported */
+function finishBatch(data,b){
+  const f=fitParts(data,b);
+  if(!f.data.units.length&&(b.parts.some(p=>p.free)||f.missing.length===b.parts.length))throw new Error('這份回覆裡沒有可以用的學習重點。請確認貼上的是整個 code block。');
+  const lack=f.missing.filter(p=>!p.free);
+  for(const p of lack)f.data.units.push({from:p.a,to:p.b,title:p.title||'未整理的段落',ch:p.title,points:[]});
+  const r=checkUnits(f.data,segs,b.lo,b.hi,true);
+  if(lack.length)r.warns.push(lack.length+' 段沒有整理出重點，先保留作者標題');
+  return r;
+}
+function commitUnits(r,lo,cont,by){
+  const old=meta.units,start=segs[lo-1].s-0.05;
+  const keepU=cont&&old?arr(old.units).filter(u=>u.s<start):[], keepK=cont&&old?arr(old.skips).filter(u=>u.s<start):[];
+  /* keep learning progress when a point covers (nearly) the same part as before */
+  if(old)for(const u of r.units){const o=arr(old.units).find(x=>Math.min(x.e,u.e)-Math.max(x.s,u.s)>0.8*Math.max(uLen(x),uLen(u)));if(o){if(o.doneAt)u.doneAt=o.doneAt;if(o.step)u.step=o.step}}
+  for(const u of r.units)u.id=uid();
+  /* a fresh analysis keeps the previous one, so two results can be compared */
+  if(old&&!cont&&arr(old.units).length&&old.by!=='ch')meta.unitsPrev=old;
+  meta.units={v:1,by,gist:r.gist||(cont&&old&&old.gist)||'',units:keepU.concat(r.units),skips:keepK.concat(r.skips),until:r.until,pick:old&&cont?arr(old.pick):[],warns:(cont&&old?arr(old.warns):[]).concat(r.warns)};
+  U.id=null;U.open=null;U.f=0;save();
+}
+function unitsSummary(){
+  const M=meta.units,L=uAll().map(uLen),sk=arr(M.skips).reduce((a,k)=>a+k.e-k.s,0);
+  return '找到 '+L.length+' 個學習重點，最短 '+durZh(Math.min(...L))+'，最長 '+durZh(Math.max(...L))+(sk?'；略過 '+durZh(sk):'')+'。'+(M.until?'分析到 '+clock(M.until)+'，還可以繼續。':'');
 }
 function importUnits(data,ctx){
   if(!data||Array.isArray(data)||!Array.isArray(data.units))throw new Error('格式不對。請複製 Claude 回覆中「整個 code block」再貼一次。');
   if(ctx.v!==vid||(typeof data.video==='string'&&data.video&&data.video!==vid))throw new Error('這份回覆是另一支影片的。請先載入那支影片再匯入。');
   if(ctx.total!==segs.length||(toInt(data.total)!=null&&toInt(data.total)!==segs.length))throw new Error('句子數和分析時不同（可能重新切過句），句號會對不上。請重新複製提示詞再做一次。');
-  const r=checkUnits(data,segs,ctx.lo,ctx.hi), old=meta.units;
-  const start=segs[ctx.lo-1].s-0.05;
-  const keepU=ctx.cont&&old?arr(old.units).filter(u=>u.s<start):[], keepK=ctx.cont&&old?arr(old.skips).filter(u=>u.s<start):[];
-  /* keep learning progress when a point covers (nearly) the same part as before */
-  if(old)for(const u of r.units){const o=arr(old.units).find(x=>Math.min(x.e,u.e)-Math.max(x.s,u.s)>0.8*Math.max(uLen(x),uLen(u)));if(o){if(o.doneAt)u.doneAt=o.doneAt;if(o.step)u.step=o.step}}
-  for(const u of r.units)u.id=uid();
-  const units=keepU.concat(r.units);
-  meta.units={v:1,gist:r.gist||(old&&old.gist)||'',units,skips:keepK.concat(r.skips),until:r.until,pick:old&&ctx.cont?arr(old.pick):[],warns:r.warns};
-  U.id=null;U.open=null;U.f=0;save();
-  const L=units.map(uLen),sk=meta.units.skips.reduce((a,k)=>a+k.e-k.s,0);
+  commitUnits(finishBatch(data,ctx.b),ctx.lo,ctx.cont,'claude');
   closeHelper();showView('units');scrollTo(0,0);
-  return '找到 '+units.length+' 個學習重點，最短 '+durZh(Math.min(...L))+'，最長 '+durZh(Math.max(...L))+(sk?'；略過 '+durZh(sk):'')+'。'+(r.until?'分析到 '+clock(r.until)+'，還可以繼續。':'');
+  return unitsSummary();
 }
+/* chapters only, no AI */
+function chaptersOnly(){
+  const P=unitPlan();if(!P.ch)return;
+  const T=p=>({s:segs[p.a-1].s,e:segs[p.b-1].e});
+  commitUnits({units:P.parts.map(p=>({...T(p),title:p.title||'段落',ch:p.title,main:'',learn:'',pattern:'',words:[],pts:[]})),skips:P.skips.map(p=>({...T(p),label:p.label})),until:0,gist:'',warns:[]},1,false,'ch');
+  renderUnits();$('#ucount').textContent=uAll().length;
+}
+
+/* ---------- Cloudflare Worker：自動整理 ---------- */
+const AU={run:false,ctrl:null,msg:'',err:'',pct:0,t0:0,set:false,tab:false,wmsg:''};
+const workerUrl=x=>{x=String(x||'').trim();if(!x)return '';if(!/^https?:\/\//i.test(x))x='https://'+x;try{const u=new URL(x);return /^(localhost|127\.0\.0\.1)$/.test(u.hostname)||u.protocol==='https:'&&/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(u.hostname)?u.origin:''}catch(e){return ''}};
+class AIError extends Error{constructor(m,code){super(m);this.code=code}}
+async function askWorker(body,signal){
+  const url=cfg.worker;if(!url)throw new AIError('還沒設定 Worker 網址。','setup');
+  const wait=ms=>new Promise((ok,no)=>{const t=setTimeout(ok,ms);if(signal)signal.addEventListener('abort',()=>{clearTimeout(t);no(new AIError('已停止。','stop'))},{once:true})});
+  for(let k=0;;k++){
+    let r,d=null;
+    try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal})}
+    catch(e){if(signal&&signal.aborted)throw new AIError('已停止。','stop');throw new AIError('連不到 Worker。請確認網址正確，而且 Worker 程式碼的 ALLOWED 是 '+location.origin+'。','net')}
+    try{d=await r.json()}catch(e){if(signal&&signal.aborted)throw new AIError('已停止。','stop')}
+    if(r.ok&&d&&typeof d.text==='string'){if(d.finish==='length')throw new AIError('AI 的回覆太長，被截斷了。','length');return d.text}
+    if(d&&d.error==='busy'&&k<2){await wait(AU.busyMs||20000);continue}
+    throw new AIError(d&&d.message?d.message:'Worker 回應不正確（HTTP '+r.status+'）。請確認貼上的是最新的 Worker 程式碼。',d&&d.error||'http');
+  }
+}
+const SYS='你是英文學習教材編輯。嚴格依照使用者的指示，只輸出指定的 JSON，不要加任何說明。所有中文都用台灣的繁體中文，不可以出現簡體字。';
+const askAI=(prompt,signal)=>askWorker({messages:[{role:'system',content:SYS},{role:'user',content:prompt}],max_tokens:16000},signal);
+const SIMP=/[们这说时对为来个国学习过还经动发现问应该让给东车马见长开关门间书写话语词认识觉实际业务产总结]/g;
+const simplified=t=>new Set(String(t).match(SIMP)||[]).size>=5;
+async function askBatch(b,cont,signal){
+  const p=unitPrompt(b,cont);let data=null;
+  for(let k=0;k<2&&!data;k++){
+    const t=await askAI(p+(k?'\n\n提醒：只輸出完整、格式正確的 JSON，中文必須是繁體中文。':''),signal);
+    try{const d=parseJSON(t);if(!d||!Array.isArray(d.units))throw new Error('x');const f=fitParts(d,b);
+      if(!d.units.length&&f.missing.length)throw new Error('x');
+      if(!k&&simplified(t)){b._alt=d;continue}data=d}catch(e){}
+  }
+  if(!data&&b._alt)data=b._alt;delete b._alt;
+  if(!data)throw new AIError('AI 的回覆格式不對，試了兩次都不行。請再按一次，或改用 Claude 助手。','format');
+  /* chapters the model forgot: ask once more for just those */
+  const miss=fitParts(data,b).missing.filter(x=>!x.free);
+  if(miss.length&&miss.length<b.parts.length){try{const d=parseJSON(await askAI(unitPrompt({...b,parts:miss,partial:false},cont),signal));if(d&&Array.isArray(d.units))data={...data,units:data.units.concat(d.units),skip:arr(data.skip).concat(arr(d.skip))}}catch(e){if(e.code==='stop'||e.code==='quota')throw e}}
+  return finishBatch(data,b);
+}
+function auShow(){if(curView==='units')renderUnits()}
+async function autoUnits(restart){
+  if(AU.run)return;
+  if(!cfg.worker){AU.set=true;renderUnits();const i=$('#wkurl');if(i)i.focus();return}
+  if(!segs.length)return;
+  const v=vid,n=segs.length,ac=new AbortController();let cont=!restart&&!!(meta.units&&meta.units.until),limit=AUTO_WORDS;
+  Object.assign(AU,{run:true,ctrl:ac,err:'',pct:0,t0:Date.now(),msg:'正在準備…'});auShow();
+  const same=()=>v===vid&&n===segs.length&&!ac.signal.aborted;
+  try{
+    await loadSponsors();
+    for(let k=0;k<60;k++){
+      if(!same())throw new AIError(v!==vid?'影片換了，已停止。':n!==segs.length?'句子改變了，已停止。請重新整理。':'已停止。','stop');
+      const b=unitBatch(cont,limit);if(!b)break;
+      AU.pct=Math.round(100*(b.lo-1)/n);AU.msg='正在整理 '+clock(segs[b.lo-1].s)+'–'+clock(segs[b.hi-1].e)+(b.ch?'（'+b.parts.length+' 個段落）':'');auShow();
+      let r;try{r=await askBatch(b,cont,ac.signal)}catch(e){if(e.code==='length'&&limit>900){limit=Math.round(limit/2);continue}throw e}
+      if(!same())continue;
+      commitUnits(r,b.lo,cont,'cf');cont=true;
+      if(!meta.units.until)break;
+    }
+    AU.run=false;auShow();$('#ucount').textContent=uAll().length;toast(uAll().length?unitsSummary():'整支影片都被判斷為可略過的片段，沒有找到學習重點。',6000);
+  }catch(e){AU.run=false;AU.err=e.code==='stop'&&/已停止。$/.test(e.message)&&v===vid?'已停止。整理好的部分都保留了。':(e.message||String(e));if(v!==vid)AU.err='';auShow();$('#ucount').textContent=uAll().length}
+  finally{AU.run=false;AU.ctrl=null}
+}
+setInterval(()=>{const el=$('#ausec');if(el&&AU.run)el.textContent=Math.round((Date.now()-AU.t0)/1000)+' 秒'},1000);
+function auBox(){
+  if(AU.run)return h('div',{class:'segnote auto',role:'status'},h('div',{class:'aub'},h('span',null,AU.msg+'　',h('span',{id:'ausec'},Math.round((Date.now()-AU.t0)/1000)+' 秒')),h('div',{class:'prog'},(()=>{const s=h('span');s.style.width=Math.max(4,AU.pct)+'%';return s})()),h('small',{class:'note'},'每一批約需半分鐘到兩分鐘。可以先去練習，不要關閉這個分頁。')),h('button',{class:'btn small',onclick:()=>AU.ctrl&&AU.ctrl.abort()},'停止'));
+  if(AU.err)return h('div',{class:'segnote',role:'alert'},h('span',{class:'err'},AU.err),h('button',{class:'btn small',onclick:()=>{AU.err='';renderUnits()}},'關閉'));
+  return null;
+}
+async function testWorker(){
+  const i=$('#wkurl'),u=workerUrl(i.value);
+  if(!u){AU.wmsg='網址格式不對，應該像 https://shadow-loop.你的名稱.workers.dev';renderUnits();return}
+  cfg.worker=u;saveCfg();AU.wmsg='測試中…';renderUnits();
+  try{const t=await askWorker({test:true});AU.wmsg='連線成功，AI 回覆：'+t.slice(0,60)}catch(e){AU.wmsg='還不能用：'+e.message}
+  renderUnits();
+}
+function copyWorker(){
+  const code=WORKER_SRC.replace(/https:\/\/你的帳號\.github\.io/,location.origin),bad=()=>{downloadText('shadow-loop-worker.js',code);toast('無法自動複製，已改為下載檔案。')};
+  try{navigator.clipboard.writeText(code).then(()=>toast('已複製 Worker 程式碼，網域已經填好 '+location.origin+'。',5000),bad)}catch(e){bad()}
+}
+function setupBox(){
+  const inp=h('input',{id:'wkurl',type:'url',inputmode:'url',autocomplete:'off',spellcheck:'false','aria-label':'Worker 網址',placeholder:'https://shadow-loop.你的名稱.workers.dev'});inp.value=cfg.worker||'';
+  const d=h('details',{class:'tune'},h('summary',null,'自動整理設定（Cloudflare）'+(cfg.worker?'　已設定':'')),
+    h('div',{class:'tunebox'},h('p',{class:'note',style:'margin:0'},'只要設定一次：在 Cloudflare 建立 Worker，貼上程式碼並加上名稱為 AI 的 Workers AI 綁定，再把 Worker 網址貼到這裡。'),
+      h('div',{class:'recrow'},h('button',{class:'btn small',onclick:copyWorker},'複製 Worker 程式碼'),h('a',{class:'btn small',href:'https://dash.cloudflare.com/',target:'_blank',rel:'noopener'},'開啟 Cloudflare ↗')),
+      h('div',{class:'wkrow'},inp,h('button',{class:'btn small primary',onclick:testWorker},'儲存並測試')),
+      AU.wmsg?h('p',{class:'note',style:'margin:0',role:'status'},AU.wmsg):null,
+      h('p',{class:'note',style:'margin:0'},'逐字稿會送到你自己的 Cloudflare 帳號處理，使用免費方案時，額度用完只會停止，不會收費。')));
+  d.open=AU.set;d.addEventListener('toggle',()=>{AU.set=d.open});return d;
+}
+function sourceBox(){
+  const P=unitPlan(),nc=P.ch?arr(meta.ch).length:0;
+  const ta=h('textarea',{id:'chtext',rows:4,'aria-label':'章節時間表',placeholder:'0:00 Intro\n2:30 How to start\n6:10 Common mistakes'});
+  const d=h('details',{class:'tune'},h('summary',null,'貼上時間表來分段'),h('div',{class:'tunebox'},h('p',{class:'note',style:'margin:0'},'從影片說明欄或留言複製，每行一個時間和標題。'),ta,h('div',{class:'recrow'},
+    h('button',{class:'btn small primary',onclick:()=>{const c=parseTable(ta.value,meta.len||0,2);if(!c.length){toast('找不到時間。每行要像「2:30 How to start」，至少兩行。',5000);return}meta.ch=c;meta.chSrc='貼上的時間表';AU.tab=false;save();renderUnits();toast('已設定 '+c.length+' 個段落。')}},'使用這份時間表'),
+    nc?h('button',{class:'btn small',onclick:()=>{delete meta.ch;delete meta.chSrc;save();renderUnits()}},'不用章節，改由 AI 切段'):null)));
+  d.open=AU.tab;d.addEventListener('toggle',()=>{AU.tab=d.open});
+  return h('div',{class:'usrc'},h('p',{style:'margin:0'},nc?h('b',null,'找到 '+nc+' 個段落（'+(meta.chSrc||'作者')+'）'):h('b',null,'這支影片沒有章節資料'),
+    nc?'，會照這些段落整理，太長的再分小段。':'，會由 AI 依內容切段。'),!nc&&!meta.bv?h('p',{class:'note',style:'margin:0'},'要抓 YouTube 章節，請先把「練習」頁的書籤重新拖一次（v6.5 有更新），再到影片頁按一下。'):null,
+    P.skips.length?h('p',{class:'note',style:'margin:0'},'另外有 '+P.skips.length+' 段業配或開場、結尾會略過（觀眾標記，資料來自 SponsorBlock）。'):null,d);
+}
+/* run any Claude-helper job through the Worker */
+async function runHelper(btn,msg){
+  if(!cfg.worker){closeHelper();AU.set=true;showView('units');return}
+  if(helper.task==='unit'){const re=!!helper.opts.restart;closeHelper();showView('units');autoUnits(re||!(meta.units&&meta.units.until));return}
+  btn.disabled=true;const task=helper.task,opts=helper.opts,v=vid;
+  try{
+    for(let k=0;k<20;k++){
+      const t=buildTask(task,opts);if(t.err)throw new Error(t.err);
+      msg.className='note';msg.textContent='AI 處理中'+(k?'（第 '+(k+1)+' 批）':'')+'，請稍候…';
+      const a=await askAI(t.prompt);if(v!==vid)throw new Error('影片換了，結果沒有匯入。');
+      const r=importTask(task,a,t.ctx);msg.textContent=r;toast(r);
+      if(task!=='punct'||!meta.punctUntil)break;opts.restart=false;
+    }
+  }catch(e){msg.className='err';msg.textContent=e.message}
+  btn.disabled=false;
+}
+
+/* the Worker program, for 「複製 Worker 程式碼」 */
+const WORKER_SRC="/* Shadow Loop 自動整理重點：Cloudflare Worker\n   只需要改下面這一行，換成你的 GitHub Pages 網域（只到 .github.io，後面不要加資料夾或斜線） */\nconst ALLOWED = ['https://你的帳號.github.io'];\n\nconst MODEL = '@cf/openai/gpt-oss-120b';   // AI 模型。以後若下架，改這一行\nconst MAX_CHARS = 200000;                  // 單次最多字元，避免一次用掉太多額度\nconst MAX_TOKENS = 16000;                  // 單次最多輸出\n\nconst json = (data, status, headers) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...headers } });\n\n/* 不同模型的回覆格式不同，這裡統一取出文字 */\nfunction textOf(r) {\n  if (typeof r === 'string') return r;\n  if (!r || typeof r !== 'object') return '';\n  const c = r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content;\n  if (typeof c === 'string') return c;\n  if (Array.isArray(r.output)) return r.output.filter(o => o && o.type === 'message').flatMap(o => o.content || []).map(x => x.text || '').join('');\n  if (typeof r.output_text === 'string') return r.output_text;\n  if (typeof r.response === 'string') return r.response;\n  return r.response ? JSON.stringify(r.response) : '';\n}\n\nfunction explain(e) {\n  const m = String((e && e.message) || e);\n  if (/neuron|3036|daily free allocation/i.test(m)) return [429, 'quota', '今天的免費額度用完了，台灣時間早上 8 點會重置。'];\n  if (/3040|capacity|429/i.test(m)) return [503, 'busy', 'AI 目前很忙，請過一兩分鐘再試。'];\n  if (/5007|no such model|deprecat/i.test(m)) return [502, 'model', '這個 AI 模型已經不能用，請更換程式裡的 MODEL。'];\n  return [502, 'ai', 'AI 執行失敗：' + m.slice(0, 200)];\n}\n\nfunction statusPage(url, env) {\n  const ai = !!env.AI, site = !ALLOWED.some(a => a.includes('你的帳號'));\n  const li = (ok, a, b) => `<li><b>${ok ? '完成' : '還沒完成'}<\/b>　${ok ? a : b}<\/li>`;\n  return new Response(`<!doctype html><html lang=\"zh-Hant\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"><title>Shadow Loop Worker<\/title>\n<body style=\"font:17px/1.7 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px\"><h1 style=\"font-size:24px\">Shadow Loop Worker 設定檢查<\/h1>\n<ul>${li(true, '程式碼已部署', '')}${li(ai, 'AI 綁定已連接', '找不到 AI 綁定。請到 Bindings 新增 Workers AI，名稱填大寫 AI，再重新部署')}${li(site, '允許的網頁：' + ALLOWED.join('、'), '請把程式碼第一行設定改成你的 GitHub Pages 網域')}<\/ul>\n<button id=\"b\" style=\"font:inherit;padding:10px 20px\"${ai ? '' : ' disabled'}>測試 AI<\/button><p id=\"r\" role=\"status\"><\/p>\n<script>b.onclick=async()=>{b.disabled=true;r.textContent='測試中，約需幾秒…';try{const x=await fetch('/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({test:true})}),d=await x.json();r.textContent=d.text?'成功。AI 回覆：'+d.text:d.message||'沒有回覆'}catch(e){r.textContent='連線失敗：'+e.message}b.disabled=false}<\/script><\/body><\/html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });\n}\n\nexport default {\n  async fetch(request, env) {\n    const url = new URL(request.url), origin = request.headers.get('Origin') || '';\n    const site = ALLOWED.map(a => a.trim().toLowerCase().replace(/\\/+$/, '')).includes(origin.toLowerCase()), self = origin === url.origin;\n    const cors = site ? { 'Access-Control-Allow-Origin': origin, 'Vary': 'Origin', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' } : {};\n    if (request.method === 'OPTIONS') return new Response(null, { status: site ? 204 : 403, headers: cors });\n    if (request.method === 'GET') return url.pathname === '/' ? statusPage(url, env) : json({ error: 'not_found' }, 404, cors);\n    if (request.method !== 'POST') return json({ error: 'method' }, 405, cors);\n    if (!site && !self) return json({ error: 'origin', message: '這個網頁沒有使用權限。' }, 403, cors);\n    if (!env.AI) return json({ error: 'binding', message: '找不到 AI 綁定，名稱要是大寫 AI。' }, 500, cors);\n    let body; try { body = await request.json() } catch (e) { return json({ error: 'body', message: '資料格式不對。' }, 400, cors) }\n    let messages, max;\n    if (self || (body && body.test === true)) { messages = [{ role: 'user', content: '請只用繁體中文回覆這句話：連線正常。' }]; max = 500 }\n    else {\n      messages = Array.isArray(body && body.messages) ? body.messages.filter(m => m && ['system', 'user', 'assistant'].includes(m.role) && typeof m.content === 'string').map(m => ({ role: m.role, content: m.content })) : [];\n      if (!messages.length) return json({ error: 'body', message: '沒有要分析的內容。' }, 400, cors);\n      if (messages.reduce((n, m) => n + m.content.length, 0) > MAX_CHARS) return json({ error: 'too_long', message: '逐字稿太長，請分批。' }, 413, cors);\n      max = Math.min(MAX_TOKENS, Math.max(256, Number(body.max_tokens) || 8000));\n    }\n    try {\n      const r = await env.AI.run(MODEL, { messages, max_tokens: max, temperature: 0.2 });\n      const text = textOf(r).trim();\n      if (!text) return json({ error: 'empty', message: 'AI 沒有回覆內容，請再試一次。' }, 502, cors);\n      return json({ text, model: MODEL, usage: (r && r.usage) || null, finish: (r && r.choices && r.choices[0] && r.choices[0].finish_reason) || null }, 200, cors);\n    } catch (e) { const [s, code, msg] = explain(e); return json({ error: code, message: msg }, s, cors) }\n  }\n};\n";
 
 /* ---------- 挑選學習重點 ---------- */
 /* U: id = learning point being studied (null: none), step 1–5, sum = summary shown?, pos = where whole-playback stopped */
@@ -3174,17 +3441,24 @@ function renderUnits(){
   if(!vid||!segs.length){
     box.appendChild(h('div',{class:'card'},h('h2',{class:'uh1'},'學習重點'),h('p',{style:'margin:0'},vid?'這支影片還沒有字幕。先到「練習」匯入字幕，再回來找學習重點。':'先在上方載入一支影片並匯入字幕，再回來找學習重點。'),
       h('div',{class:'recrow'},h('button',{class:'btn primary',onclick:()=>showView('practice')},'到「練習」'))));return}
+  if(!Array.isArray(meta.sb)&&AU.sb!==vid){AU.sb=vid;loadSponsors().then(()=>{if(arr(meta.sb).length&&curView==='units'&&!AU.run&&!uAll().length&&!box.contains(document.activeElement))renderUnits()})}
   if(!list.length){
+    const P=unitPlan();
     box.appendChild(h('div',{class:'card'},h('h2',{class:'uh1'},'把這支影片切成學習重點'),
-      h('p',{style:'margin:0'},'Claude 會讀完整篇逐字稿，依內容切成長短不同的段落，附上中文摘要和可以學的句型。你只要挑想學的部分。'),
-      meta.punct===false?h('div',{class:'segnote'},h('span',null,'這份字幕沒有標點，句子是推測的。先請 Claude 補成完整句子，重點的切點和原句會準很多。'),h('button',{class:'btn small claude',onclick:()=>openHelper('punct')},'先補成完整句子')):null,
-      h('div',{class:'recrow'},h('button',{class:'btn claude solid',onclick:()=>askUnits()},'用 Claude 找出學習重點'),h('span',{class:'note'},'用你自己的 Claude 帳號，複製、貼上各一次。'))));return}
+      h('p',{style:'margin:0'},'AI 會讀完逐字稿，整理每一段的中文重點和可以學的句型。你只要挑想學的部分。'),sourceBox(),
+      meta.punct===false?h('div',{class:'segnote'},h('span',null,'這份字幕沒有標點，句子是推測的。先補成完整句子，重點的切點和原句會準很多。'),h('button',{class:'btn small claude',onclick:()=>openHelper('punct')},'先補成完整句子')):null,
+      auBox(),
+      AU.run?null:h('div',{class:'recrow'},h('button',{class:'btn primary',onclick:()=>autoUnits(true)},'自動整理中文重點'),h('button',{class:'btn claude',onclick:()=>askUnits()},'用 Claude 找出學習重點'),
+        P.ch?h('button',{class:'btn',onclick:chaptersOnly},'只用作者段落，不整理重點'):null),
+      setupBox()));return}
   const pk=arr(M.pick),L=list.map(uLen);
   box.appendChild(h('div',{class:'card'},
     h('div',null,h('h2',{class:'uh1'},meta.title||'學習重點'),h('p',{class:'note',style:'margin:4px 0 0'},segs.length+' 句，'+list.length+' 個學習重點，最短 '+durZh(Math.min(...L))+'，最長 '+durZh(Math.max(...L))+'。')),
+    auBox(),
+    M.by==='ch'&&!AU.run?h('div',{class:'segnote'},h('span',null,'目前只有作者的段落標題，還沒有中文重點。'),h('button',{class:'btn small primary',onclick:()=>autoUnits(true)},'自動整理中文重點'),h('button',{class:'btn small claude',onclick:()=>askUnits(true)},'用 Claude 整理')):null,
     h('div',{class:'ugist'},M.gist?h('p',null,h('b',null,'全片大意：'),M.gist):h('span'),h('button',{class:'btn',onclick:()=>showView('notes')},'看各段重點整理')),
     h('div',null,unitBar(),h('div',{class:'utx note'},h('span',null,clock(segs[0].s)),h('span',null,arr(M.skips).length?'藍色是已選的重點，沒有編號的片段已略過':'藍色是已選的重點'),h('span',null,clock(segs[segs.length-1].e)))),
-    M.until?h('div',{class:'segnote'},h('span',null,'目前分析到 '+clock(M.until)+'，後面還沒分析。'),h('button',{class:'btn small claude',onclick:()=>askUnits()},'繼續分析後面')):null,
+    M.until&&!AU.run?h('div',{class:'segnote'},h('span',null,'目前分析到 '+clock(M.until)+'，後面還沒分析。'),h('button',{class:'btn small primary',onclick:()=>autoUnits(false)},'自動繼續'),h('button',{class:'btn small claude',onclick:()=>askUnits()},'繼續分析後面')):null,
     arr(M.warns).length?h('p',{class:'note',style:'margin:0'},'匯入時的檢查結果：'+M.warns.join('；')+'。'):null));
   const c=h('div',{class:'card ucard'});
   c.appendChild(h('div',{class:'uhead'},h('h3',null,'挑選想學的重點'),
@@ -3194,14 +3468,17 @@ function renderUnits(){
     const on=pk.includes(u.id),open=U.open===u.id,S=uSents(u),dn=S.filter(k=>segs[k].done).length;
     c.appendChild(h('div',{class:'urow'+(on?' on':'')},
       h('label',null,h('input',{type:'checkbox',checked:on||null,'data-fk':'c'+u.id,onchange:()=>pickToggle(u.id)}),h('span',{class:'ulen'},durZh(uLen(u))),
-        h('span',{class:'utt'},h('b',null,(i+1)+'. '+u.title),u.learn?h('span',{class:'note'},'可以學：'+u.learn):null)),
+        h('span',{class:'utt'},h('b',null,(i+1)+'. '+u.title),u.ch&&u.ch!==u.title?h('span',{class:'note',lang:'en'},u.ch):null,u.learn?h('span',{class:'note'},'可以學：'+u.learn):null)),
       h('div',{class:'uinfo note'},clock(u.s)+'–'+clock(u.e),h('br'),S.length+' 句',u.doneAt?h('b',{class:'uok'},'，已學過'):dn?h('b',null,'，已練 '+dn+' 句'):null),
       h('button',{class:'btn small','aria-expanded':String(open),'data-fk':'o'+u.id,onclick:()=>{U.open=open?null:u.id;renderUnits()}},open?'收起摘要':'看摘要'),
       h('button',{class:'btn small ugo',onclick:()=>openUnit(u.id)},'學習'),
       open?h('div',{class:'uopen'},u.main?h('p',null,h('b',null,u.main)):null,h('ul',null,u.pts.map(p=>h('li',null,p.zh)))):null));
   });
-  c.appendChild(h('p',{class:'note',style:'margin:0'},'摘要由 Claude 依字幕歸納，沒有分析畫面內容。　',h('button',{class:'ulink',onclick:()=>askUnits(true)},'重新分析')));
+  c.appendChild(h('p',{class:'note',style:'margin:0'},M.by==='ch'?'段落來自影片的章節。':'摘要由 '+(M.by==='cf'?'Cloudflare 的 AI':'Claude')+' 依字幕歸納，沒有分析畫面內容。'));
+  if(!AU.run)c.appendChild(h('p',{class:'ulinks'},h('button',{class:'ulink',onclick:()=>autoUnits(true)},'重新自動整理'),h('button',{class:'ulink',onclick:()=>askUnits(true)},'用 Claude 重新分析'),
+    meta.unitsPrev?h('button',{class:'ulink',onclick:()=>{const x=meta.units;meta.units=meta.unitsPrev;meta.unitsPrev=x;U.open=null;U.f=0;save();renderUnits();$('#ucount').textContent=uAll().length;toast('已換成'+({cf:' Cloudflare AI ',ch:'作者段落'}[meta.units.by]||' Claude ')+'的結果。')}},'換回上一份結果（'+({cf:'Cloudflare AI',ch:'作者段落'}[meta.unitsPrev.by]||'Claude')+'）'):null));
   box.appendChild(c);
+  box.appendChild(h('div',{class:'card'},sourceBox(),setupBox()));
   const sel=list.filter(u=>pk.includes(u.id));
   box.appendChild(h('div',{class:'ubottom'},h('b',null,sel.length?'已選 '+sel.length+' 個，共 '+durZh(sel.reduce((a,u)=>a+uLen(u),0)):'勾選想學的重點'),
     h('button',{class:'btn primary',disabled:!sel.length||null,onclick:()=>openUnit((sel.find(u=>!u.doneAt)||sel[0]).id)},'開始學習')));
@@ -3324,7 +3601,7 @@ function renderNotes(){
         !L.length?h('p',{class:'nsrc'},'找不到出處，請自行確認。'):ev?h('p',{class:'nsrc'},L.map(i=>segs[i].t).join(' ')+' ',h('small',null,'第 '+lineNo(L)+' 句')):null))})),
       u.pattern||u.words.length?h('div',{class:'nfoot'},u.pattern?[h('b',null,'句型'),h('span',null,u.pattern)]:null,u.words.length?[h('b',null,'用語'),h('span',null,u.words.map(w=>w.en+(w.zh?' '+w.zh:'')).join('、'))]:null):null));
   }
-  main.appendChild(h('p',{class:'note',style:'margin:0'},'重點由 Claude 依字幕歸納，沒有分析畫面內容。英文原句直接取自字幕，可以自己核對。'));
+  main.appendChild(h('p',{class:'note',style:'margin:0'},'重點由 '+(meta.units.by==='cf'?'Cloudflare 的 AI':'Claude')+' 依字幕歸納，沒有分析畫面內容。英文原句直接取自字幕，可以自己核對。'));
   box.appendChild(h('div',{class:'ngrid'},h('nav',{class:'card ntoc','aria-label':'各段目錄'},list.map((u,i)=>h('button',{onclick:()=>{const el=$('#nseg'+(i+1));if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}},h('span',{class:'mono'},clock(u.s)),h('span',null,(i+1)+'. '+u.title)))),main));
   const mv=d=>()=>{stopAll();U.nsel=(U.nsel+d+list.length)%list.length;renderNotes();scrollTo(0,0)};
   box.appendChild(h('div',{class:'ubottom nnav'},h('button',{class:'btn',onclick:mv(-1)},'上一段'),h('span',{class:'note'},'第 '+(U.nsel+1)+' / '+list.length+' 段'),h('button',{class:'btn',onclick:mv(1)},'下一段')));
@@ -3679,7 +3956,7 @@ $('#ssearch').addEventListener('input',renderSent);
 $('#ssort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ssort=b.dataset.s;$('#ssort').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderSent()});
 $('#bsreview').onclick=startSentReview;
 function shareCode(){return 'SHADOWLOOP1:'+JSON.stringify({type:'shadowloop-transcript',v:vid,title:meta.title||'',len:meta.len||0,mode:'sl',timing:meta.timing||'',
-  segs:segs.map(g=>{const o={s:g.s,e:g.e,t:g.t};if(hasTs(g))o.ts=g.ts;if(g.tx)o.tx=1;if(g.zh)o.zh=g.zh;return o}),units:meta.units||undefined})}
+  segs:segs.map(g=>{const o={s:g.s,e:g.e,t:g.t};if(hasTs(g))o.ts=g.ts;if(g.tx)o.tx=1;if(g.zh)o.zh=g.zh;return o}),units:meta.units||undefined,ch:meta.ch,chAuto:meta.chSrc==='YouTube 自動'})}
 $('#bshare').onclick=()=>{if(!segs.length){toast('這支影片還沒有句子。');return}downloadText(fileBase()+'.shadowloop.txt',shareCode());toast('已下載字幕檔，傳到手機後用「上傳字幕檔」開啟。',5000)};
 $('#bsharecopy').onclick=()=>{if(!segs.length){toast('這支影片還沒有句子。');return}const t=shareCode();
   try{navigator.clipboard.writeText(t).then(()=>toast('已複製（'+Math.round(t.length/1000)+'K 字元）。貼到手機的字幕框，按「套用字幕」。',6000),()=>{$('#imptext').value=t;toast('無法自動複製，已放到下方文字框，請全選後複製。')})}catch(e){$('#imptext').value=t}};
@@ -3751,7 +4028,7 @@ document.addEventListener('keydown',e=>{
 renderSettings(); renderModeUI(); renderRecent(); saveVocab(); renderZh();
 $('#scount').textContent=Object.values(starIndex()).reduce((a,b)=>a+b,0);
 $('#bmlink').href='javascript:'+encodeURIComponent(bookmarkletCode());
-window.__SL={U,checkUnits,unitTask,importTask,notesText,notesHtml,meta:()=>meta,openUnit,setUStep,openHelper,buildTask,AE,aeApply,aeRefine,aeSeries,aeLevels,aeSnapPair,wsim,lexB,isEnd,capsAware,syl,calibrateRate,segmentDP,ctxMeaning,ctxPos,enrichVocab,autoNotes,buildTxt,buildSrt,buildCsv,expRows,resegment,parseTimed,fragsToTokens,json3ToTokens,alignToRef,groupTokens,makeSentences,buildFromPayload,segsToTokens,tokenTimes,diffWords,parseId,parseJSON,bookmarkletCode,analyzeLocal,lemmaCandidates,translateBatch,lookupDict,
+window.__SL={AU,cfg:()=>cfg,parseTable,planParts,takeBatch,fitParts,unitPlan,autoUnits,copyWorker,WORKER_SRC,U,checkUnits,unitTask,importTask,notesText,notesHtml,meta:()=>meta,openUnit,setUStep,openHelper,buildTask,AE,aeApply,aeRefine,aeSeries,aeLevels,aeSnapPair,wsim,lexB,isEnd,capsAware,syl,calibrateRate,segmentDP,ctxMeaning,ctxPos,enrichVocab,autoNotes,buildTxt,buildSrt,buildCsv,expRows,resegment,parseTimed,fragsToTokens,json3ToTokens,alignToRef,groupTokens,makeSentences,buildFromPayload,segsToTokens,tokenTimes,diffWords,parseId,parseJSON,bookmarkletCode,analyzeLocal,lemmaCandidates,translateBatch,lookupDict,
   _state:()=>({mode,win,cur,segs,repsDone,cfg,splitMode,dictChecked}),_api:{playChunk,sentenceChunks,renderMbar,shareCode,shiftVideo,shiftHl,openExporter,practice,togglePlay,setMode,enterSplit,doSplit,adjust,toggleStar,checkDict,receivePayload,showView,select,stopAll}};
 })();
 
